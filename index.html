@@ -451,24 +451,33 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: 12px;
+      padding: 14px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .square-hub-title {
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.22;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
       color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.85),
+        0 0 18px rgba(56, 189, 248, 0.25);
     }
 
     .square-hub-sub {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.005em;
       line-height: 1.25;
-      color: rgba(226, 232, 240, 0.85);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
-      margin-top: 3px;
+      color: rgba(241, 245, 249, 0.9);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+      margin-top: 1px;
     }
 
     .page-screen {
