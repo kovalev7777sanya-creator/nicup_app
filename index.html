@@ -23,7 +23,10 @@
       --blue-bright: #38bdf8;
       --pink: #fb7185;
       --green: #4ade80;
-      --amber: #fbbf24;
+      --amber: #cbd5e1;
+
+      --titanium-grad: linear-gradient(145deg, #f1f5f9 0%, #cbd5e1 38%, #94a3b8 72%, #e2e8f0 100%);
+      --titanium-border: rgba(226, 232, 240, 0.52);
 
       --brand-nic: #ffffff;
       --dock-bg: rgba(10, 18, 38, 0.78);
@@ -59,7 +62,10 @@
       --blue-bright: #0284c7;
       --pink: #e11d48;
       --green: #16a34a;
-      --amber: #d97706;
+      --amber: #475569;
+
+      --titanium-grad: linear-gradient(145deg, #64748b 0%, #475569 45%, #334155 80%, #64748b 100%);
+      --titanium-border: rgba(71, 85, 105, 0.45);
 
       --brand-nic: #0f172a;
       --dock-bg: rgba(255, 255, 255, 0.86);
@@ -228,24 +234,42 @@
       gap: 8px;
     }
 
+    /* Капсула счётчика монет с титановым градиентом */
     .nc-coin-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: var(--glass-surface);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: var(--amber);
-      font-size: 12px;
-      font-weight: 800;
+      background: rgba(8, 15, 34, 0.85);
+      border: 1.5px solid var(--titanium-border);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 18px rgba(0, 0, 0, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 8px 18px rgba(0, 0, 0, 0.28);
       transition: transform 0.2s var(--ios-spring);
     }
 
     .nc-coin-badge:active {
       transform: scale(0.95);
+    }
+
+    .titanium-text {
+      background: var(--titanium-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+    }
+
+    .coin-icon-svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
     }
 
     .brand-logo {
@@ -676,7 +700,7 @@
 
     .generate-main-btn {
       width: 100%;
-      padding: 11px 16px;
+      padding: 12px 16px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
@@ -694,37 +718,11 @@
       transform: scale(0.97);
     }
 
-    .coin-pack-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
-      border-radius: 16px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-recessed);
-      color: var(--text-main);
-      font-size: 12px;
-      cursor: pointer;
-      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
-    }
-
-    .coin-pack-btn:last-child {
-      margin-bottom: 0;
-    }
-
-    .coin-pack-btn:active {
-      transform: scale(0.98);
-    }
-
     .coin-price-tag {
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      color: var(--amber);
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid var(--titanium-border);
       font-size: 11px;
       font-weight: 800;
       flex-shrink: 0;
@@ -992,6 +990,54 @@
       color: var(--text-main);
     }
 
+    .promo-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--titanium-border);
+      background: var(--glass-recessed);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
+    }
+
+    .promo-btn:active {
+      transform: scale(0.97);
+    }
+
+    .promo-box {
+      display: none;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .promo-box.open {
+      display: flex;
+    }
+
+    .promo-apply-btn {
+      padding: 0 16px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .promo-status {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sec);
+      margin-bottom: 10px;
+    }
+
     .support-links-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1167,6 +1213,18 @@
   </style>
 </head>
 <body>
+  <!-- Титановый градиент для SVG-монетки -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="titaniumCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8fafc" />
+        <stop offset="40%" stop-color="#cbd5e1" />
+        <stop offset="75%" stop-color="#94a3b8" />
+        <stop offset="100%" stop-color="#e2e8f0" />
+      </linearGradient>
+    </defs>
+  </svg>
+
   <div id="splashScreen" class="splash-screen" aria-hidden="true">
     <div class="splash-logo">
       <span class="brand-nic">Nic</span><span class="brand-up">Up</span>
@@ -1190,15 +1248,19 @@
       </div>
 
       <div class="header-right">
-        <button id="ncCoinBtn" type="button" class="nc-coin-badge" title="NC Coin">
-          <span>NC</span>
-          <span id="ncCoinBalance">100</span>
+        <button id="ncCoinBtn" type="button" class="nc-coin-badge" title="Баланс монет">
+          <svg class="coin-icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="url(#titaniumCoinGrad)" stroke="#475569" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="6.8" stroke="#334155" stroke-width="1.2" stroke-dasharray="2 1.5" />
+            <path d="M9.5 15.5V8.5L14.5 15.5V8.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="ncCoinBalance" class="titanium-text">1000</span>
         </button>
         <button id="headerAvatarBtn" type="button" class="header-avatar-btn" title="Профиль">N</button>
       </div>
     </header>
 
-    <!-- ГЛАВНАЯ СТРАНИЦА (ТОЛЬКО БАННЕР И КВАДРАТНЫЕ КНОПКИ РАЗДЕЛОВ) -->
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
     <main id="pageHome" class="page-screen active">
       <a id="adBanner" class="ad-banner" href="https://t.me" target="_blank" rel="noopener">
         <div class="ad-top">
@@ -1214,7 +1276,7 @@
           <span class="square-hub-icon">@</span>
           <div>
             <div id="hubGenTitle" class="square-hub-title">Генератор юзернеймов</div>
-            <div id="hubGenSub" class="square-hub-sub">Уникальные и случайные ники</div>
+            <div id="hubGenSub" class="square-hub-sub">29 монет / 59 уникальные</div>
           </div>
         </button>
 
@@ -1280,29 +1342,14 @@
             <button id="toggleNoAt" type="button" class="pill-toggle">Копировать без @</button>
           </div>
 
+          <!-- Выбор режима без списания до нажатия «Сгенерировать» -->
           <div class="mode-switch-row">
-            <button id="uniqueBtn" type="button" class="mode-pill-btn active">Уникальные</button>
-            <button id="randomBtn" type="button" class="mode-pill-btn">Случайные</button>
+            <button id="uniqueBtn" type="button" class="mode-pill-btn active">Уникальные (59)</button>
+            <button id="randomBtn" type="button" class="mode-pill-btn">Случайные (29)</button>
           </div>
         </div>
 
-        <button id="generateBtn" type="button" class="generate-main-btn">Сгенерировать</button>
-      </section>
-
-      <section id="ncCoinBox" class="glass-card gen-card">
-        <div class="section-title">
-          <span>NC Coin</span>
-          <span id="ncCoinBoxVal" style="color:var(--amber);">100 NC</span>
-        </div>
-        <button id="packOrdinaryBtn" type="button" class="coin-pack-btn">
-          <span>10 обычных юзернеймов</span>
-          <span class="coin-price-tag">20 монет</span>
-        </button>
-        <button id="packUniqueBtn" type="button" class="coin-pack-btn">
-          <span>10 уникальных</span>
-          <span class="coin-price-tag">50 монет</span>
-        </button>
-        <button id="addDemoCoinsBtn" type="button" class="mini-clear-btn" style="margin-top:8px;width:100%;padding:8px;">+100 тестовых NC Coin</button>
+        <button id="generateBtn" type="button" class="generate-main-btn">Сгенерировать · 59 монет</button>
       </section>
 
       <div id="toastLine" class="toast-line">Выбери режим и нажми «Сгенерировать»</div>
@@ -1377,10 +1424,18 @@
             <div id="profileId" class="info-box-val">—</div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">В избранном</div>
-            <div id="profileFavCount" class="info-box-val" style="color: #fb7185;">0</div>
+            <div class="info-box-label">Баланс монет</div>
+            <div id="profileCoinVal" class="info-box-val titanium-text">1000</div>
           </div>
         </div>
+
+        <button id="openPromoBtn" type="button" class="promo-btn">Промокод</button>
+
+        <div id="promoBox" class="promo-box">
+          <input id="promoInput" class="glass-input" type="text" placeholder="Введите промокод..." autocomplete="off" />
+          <button id="applyPromoBtn" type="button" class="promo-apply-btn">Активировать</button>
+        </div>
+        <div id="promoStatus" class="promo-status"></div>
 
         <div class="support-links-grid">
           <a id="supportLinkBtn" class="support-link-btn primary" href="https://t.me" target="_blank" rel="noopener">Чат с поддержкой</a>
@@ -1390,7 +1445,7 @@
 
       <div class="glass-card profile-section-card">
         <div class="section-title">
-          <span>♥ Избранное</span>
+          <span>♥ Избранное (<span id="profileFavCount">0</span>)</span>
           <button id="clearFavBtn" type="button" class="mini-clear-btn">Очистить</button>
         </div>
         <div id="favoritesListWrap"></div>
@@ -1465,7 +1520,7 @@
       const I18N = {
         ru: {
           genTitle: "Генератор юзернеймов",
-          genSub: "Уникальные и случайные ники",
+          genSub: "29 монет / 59 уникальные",
           giftsTitle: "Магазин подарков",
           giftsSub: "Алерт по твоей цене",
           p2pTitle: "Дешёвые предложения P2P",
@@ -1473,7 +1528,6 @@
           fragTitle: "Юз маркет Фрагмент",
           fragSub: "Лоты и аукционы",
           lenLabel: "Длина ника",
-          generateBtn: "Сгенерировать",
           langSection: "Язык / Language",
           langDesc: "Выбери язык интерфейса: английский, русский или украинский.",
           themeSection: "Тема приложения",
@@ -1484,7 +1538,7 @@
         },
         en: {
           genTitle: "Username Generator",
-          genSub: "Unique & random handles",
+          genSub: "29 coins / 59 unique",
           giftsTitle: "Gift Store",
           giftsSub: "Alert by your target price",
           p2pTitle: "Cheap P2P Deals",
@@ -1492,7 +1546,6 @@
           fragTitle: "Fragment Market",
           fragSub: "Lots & auctions",
           lenLabel: "Handle length",
-          generateBtn: "Generate",
           langSection: "Language",
           langDesc: "Choose interface language: English, Russian, or Ukrainian.",
           themeSection: "App Theme",
@@ -1503,7 +1556,7 @@
         },
         uk: {
           genTitle: "Генератор юзернеймів",
-          genSub: "Унікальні та випадкові ніки",
+          genSub: "29 монет / 59 унікальні",
           giftsTitle: "Магазин подарунків",
           giftsSub: "Сповіщення за твоєю ціною",
           p2pTitle: "Дешеві пропозиції P2P",
@@ -1511,7 +1564,6 @@
           fragTitle: "Юз маркет Фрагмент",
           fragSub: "Лоти та аукціони",
           lenLabel: "Довжина ніку",
-          generateBtn: "Згенерувати",
           langSection: "Мова / Language",
           langDesc: "Оберіть мову інтерфейсу: англійську, російську або українську.",
           themeSection: "Тема застосунку",
@@ -1547,7 +1599,6 @@
           hubFragmentSub: d.fragSub,
           genSectionTitle: d.genTitle,
           lenTextLabel: d.lenLabel,
-          generateBtn: d.generateBtn,
           langSectionTitle: d.langSection,
           langDesc: d.langDesc,
           themeSectionTitle: d.themeSection,
@@ -1609,7 +1660,7 @@
       applyTheme(savedTheme);
       applyLanguage(currentLang);
 
-      // Постраничная навигация с кнопкой назад сверху слева и кнопкой «Главное меню» снизу
+      // Постраничная навигация
       const pageScreens = document.querySelectorAll(".page-screen");
       const navBtns = document.querySelectorAll(".nav-pill-btn");
       const backArrowBtn = document.getElementById("backArrowBtn");
@@ -1638,6 +1689,7 @@
         if (targetPageId === "pageProfile") {
           renderFavoritesList();
           renderHistoryList();
+          updateCoinDisplay();
         }
 
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1671,32 +1723,94 @@
         openPage("pageProfile");
       });
 
-      const COIN_STORAGE_KEY = "nicup_nc_coins_v1";
-      let ncCoins = 100;
+      // Система монет: старт 1000 монет, 29 за 10 случайных, 59 за 10 уникальных
+      const COIN_STORAGE_KEY = "nicup_coins_balance_v1";
+      const USED_PROMOS_KEY = "nicup_used_promos_v1";
+      const COST_RANDOM = 29;
+      const COST_UNIQUE = 59;
+
+      let coinsBalance = 1000;
       try {
         const storedCoins = localStorage.getItem(COIN_STORAGE_KEY);
-        if (storedCoins !== null) ncCoins = Math.max(0, Number(storedCoins) || 0);
-      } catch (e) {}
+        if (storedCoins === null) {
+          coinsBalance = 1000;
+          localStorage.setItem(COIN_STORAGE_KEY, "1000");
+        } else {
+          coinsBalance = Math.max(0, Number(storedCoins) || 0);
+        }
+      } catch (e) {
+        coinsBalance = 1000;
+      }
+
+      let usedPromos = [];
+      try {
+        const rawP = localStorage.getItem(USED_PROMOS_KEY);
+        usedPromos = rawP ? JSON.parse(rawP) : [];
+        if (!Array.isArray(usedPromos)) usedPromos = [];
+      } catch (e) {
+        usedPromos = [];
+      }
 
       function updateCoinDisplay() {
-        localStorage.setItem(COIN_STORAGE_KEY, String(ncCoins));
+        try {
+          localStorage.setItem(COIN_STORAGE_KEY, String(coinsBalance));
+        } catch (e) {}
         const badgeVal = document.getElementById("ncCoinBalance");
-        const boxVal = document.getElementById("ncCoinBoxVal");
-        if (badgeVal) badgeVal.textContent = String(ncCoins);
-        if (boxVal) boxVal.textContent = ncCoins + " NC";
+        const profileCoinVal = document.getElementById("profileCoinVal");
+        if (badgeVal) badgeVal.textContent = String(coinsBalance);
+        if (profileCoinVal) profileCoinVal.textContent = String(coinsBalance);
       }
 
       updateCoinDisplay();
 
       document.getElementById("ncCoinBtn").addEventListener("click", function () {
-        openPage("pageGenerator");
-        document.getElementById("ncCoinBox").scrollIntoView({ behavior: "smooth" });
+        openPage("pageProfile");
       });
 
-      document.getElementById("addDemoCoinsBtn").addEventListener("click", function () {
-        ncCoins += 100;
-        updateCoinDisplay();
-        toastLine.textContent = "+100 NC Coin начислено на баланс";
+      // Промокод в профиле ("freecoin" -> +1000 монет)
+      const openPromoBtn = document.getElementById("openPromoBtn");
+      const promoBox = document.getElementById("promoBox");
+      const promoInput = document.getElementById("promoInput");
+      const applyPromoBtn = document.getElementById("applyPromoBtn");
+      const promoStatus = document.getElementById("promoStatus");
+
+      openPromoBtn.addEventListener("click", function () {
+        promoBox.classList.toggle("open");
+        if (promoBox.classList.contains("open") && promoInput) {
+          setTimeout(function () { promoInput.focus(); }, 50);
+        }
+      });
+
+      function activatePromoCode() {
+        const code = (promoInput.value || "").trim().toLowerCase();
+        if (!code) {
+          promoStatus.textContent = "Введите промокод";
+          return;
+        }
+        if (code === "freecoin") {
+          if (usedPromos.indexOf("freecoin") !== -1) {
+            promoStatus.textContent = "Промокод freecoin уже был активирован";
+            return;
+          }
+          usedPromos.push("freecoin");
+          try {
+            localStorage.setItem(USED_PROMOS_KEY, JSON.stringify(usedPromos));
+          } catch (e) {}
+          coinsBalance += 1000;
+          updateCoinDisplay();
+          promoInput.value = "";
+          promoStatus.textContent = "Промокод применён! Начислено +1000 монет";
+        } else {
+          promoStatus.textContent = "Неверный промокод";
+        }
+      }
+
+      applyPromoBtn.addEventListener("click", activatePromoCode);
+      promoInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          activatePromoCode();
+        }
       });
 
       function setAvatarContent(el, photoUrl, initial) {
@@ -1839,6 +1953,24 @@
       let revealTimers = [];
       let pendingCheckNick = null;
 
+      function getModeCost(mode) {
+        return mode === "random" ? COST_RANDOM : COST_UNIQUE;
+      }
+
+      function syncGenerateBtnPrice() {
+        const cost = getModeCost(activeMode);
+        generateBtn.textContent = "Сгенерировать · " + cost + " монет";
+      }
+
+      function selectModeOnly(mode) {
+        activeMode = mode;
+        uniqueBtn.classList.toggle("active", mode === "unique");
+        randomBtn.classList.toggle("active", mode === "random");
+        syncGenerateBtnPrice();
+      }
+
+      syncGenerateBtnPrice();
+
       const SYLLABLE_CHUNKS = [
         "ka", "ke", "ki", "ko", "ku",
         "ra", "re", "ri", "ro", "ru",
@@ -1949,12 +2081,6 @@
           pendingCheckNick = null;
           updatePendingBar();
         });
-      }
-
-      function setActiveModeButton(mode) {
-        activeMode = mode;
-        uniqueBtn.classList.toggle("active", mode === "unique");
-        randomBtn.classList.toggle("active", mode === "random");
       }
 
       lenRange.addEventListener("input", function () {
@@ -2225,17 +2351,16 @@
         revealTimers = [];
       }
 
-      function generateTenNicknames(forcedMode, coinCost) {
-        const modeToUse = forcedMode || activeMode;
-        if (typeof coinCost === "number" && coinCost > 0) {
-          if (ncCoins < coinCost) {
-            toastLine.textContent = "Недостаточно NC Coin (нужно " + coinCost + ", на балансе " + ncCoins + ")";
-            return;
-          }
-          ncCoins -= coinCost;
-          updateCoinDisplay();
+      // Генерация и списание монет происходят ТОЛЬКО по нажатию «Сгенерировать»
+      function runGenerationOnClick() {
+        const cost = getModeCost(activeMode);
+        if (coinsBalance < cost) {
+          toastLine.textContent = "Недостаточно монет: нужно " + cost + ", на счёте " + coinsBalance;
+          return;
         }
-        setActiveModeButton(modeToUse);
+
+        coinsBalance -= cost;
+        updateCoinDisplay();
         clearRevealTimers();
 
         const len = Number(lenRange.value) || 7;
@@ -2270,7 +2395,7 @@
 
         let guard = 0;
         while (list.length < 10 && guard < 400) {
-          const nick = modeToUse === "random"
+          const nick = activeMode === "random"
             ? buildRandomUsername(len, kw, excl)
             : buildUniqueUsername(len, kw, excl);
           const plain = nick.replace(/^@/, "");
@@ -2297,32 +2422,39 @@
         }
 
         const finalTen = list.slice(0, 10);
-        pushToHistory(finalTen, modeToUse === "random" ? "случайные" : "уникальные");
+        pushToHistory(finalTen, activeMode === "random" ? "случайные" : "уникальные");
 
         resultsCard.innerHTML = "";
-        toastLine.textContent = "Генерация: 1 / 10";
+        toastLine.textContent = "Списано " + cost + " монет · Генерация: 1 / 10";
 
         finalTen.forEach(function (entry, idx) {
           const timer = setTimeout(function () {
             appendNickRow(entry);
             if (idx === finalTen.length - 1) {
-              toastLine.textContent = "Готово: выдано 10 ников";
+              toastLine.textContent = "Готово: выдано 10 ников (списано " + cost + " монет)";
             } else {
-              toastLine.textContent = "Генерация: " + (idx + 1) + " / 10";
+              toastLine.textContent = "Списано " + cost + " монет · Генерация: " + (idx + 1) + " / 10";
             }
           }, idx * 1000);
           revealTimers.push(timer);
         });
       }
 
-      document.getElementById("packOrdinaryBtn").addEventListener("click", function () {
-        generateTenNicknames("random", 20);
+      uniqueBtn.addEventListener("click", function () {
+        selectModeOnly("unique");
+        toastLine.textContent = "Выбран режим: Уникальные (59 монет при генерации)";
       });
 
-      document.getElementById("packUniqueBtn").addEventListener("click", function () {
-        generateTenNicknames("unique", 50);
+      randomBtn.addEventListener("click", function () {
+        selectModeOnly("random");
+        toastLine.textContent = "Выбран режим: Случайные (29 монет при генерации)";
       });
 
+      generateBtn.addEventListener("click", function () {
+        runGenerationOnClick();
+      });
+
+      // Магазин подарков
       const GIFTS_CATALOG = [
         { name: "Plush Pepe", price: 95, currency: "★" },
         { name: "Durov Cap", price: 180, currency: "★" },
@@ -2341,7 +2473,7 @@
                 "<div class='market-title'>" + g.name + "</div>" +
                 "<div class='market-sub'>" + (matched ? "Подходит под твою цену!" : "Каталог подарков") + "</div>" +
               "</div>" +
-              "<span class='coin-price-tag'>" + g.price + " " + g.currency + "</span>" +
+              "<span class='coin-price-tag titanium-text'>" + g.price + " " + g.currency + "</span>" +
             "</div>"
           );
         }).join("");
@@ -2399,7 +2531,7 @@
               "<div class='market-title'>" + o.pair + " · " + o.rate + "</div>" +
               "<div class='market-sub'>" + o.note + "</div>" +
             "</div>" +
-            "<span class='coin-price-tag'>" + o.badge + "</span>" +
+            "<span class='coin-price-tag titanium-text'>" + o.badge + "</span>" +
           "</div>"
         );
       }).join("");
@@ -2417,7 +2549,7 @@
               "<div class='market-title'>" + lot.username + "</div>" +
               "<div class='market-sub'>" + lot.status + "</div>" +
             "</div>" +
-            "<span class='coin-price-tag'>" + lot.price + "</span>" +
+            "<span class='coin-price-tag titanium-text'>" + lot.price + "</span>" +
           "</div>"
         );
       }).join("");
@@ -2544,20 +2676,6 @@
         genHistory = [];
         saveJsonArray(HIST_STORAGE_KEY, genHistory);
         renderHistoryList();
-      });
-
-      uniqueBtn.addEventListener("click", function () {
-        setActiveModeButton("unique");
-        toastLine.textContent = "Режим: Уникальные — нажми «Сгенерировать»";
-      });
-
-      randomBtn.addEventListener("click", function () {
-        setActiveModeButton("random");
-        toastLine.textContent = "Режим: Случайные — нажми «Сгенерировать»";
-      });
-
-      generateBtn.addEventListener("click", function () {
-        generateTenNicknames();
       });
 
       updateFavCounter();
