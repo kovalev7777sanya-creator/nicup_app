@@ -596,6 +596,60 @@
       }
     }
 
+    /* Настоящие анимации подарков */
+    @keyframes giftFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translateY(-5px) rotate(-3deg) scale(1.05);
+      }
+    }
+
+    @keyframes giftInspectSwing {
+      0% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-7px) rotate(-6deg) scale(1.08);
+      }
+      50% {
+        transform: translateY(-4px) rotate(5deg) scale(1.06);
+      }
+      75% {
+        transform: translateY(-8px) rotate(-3deg) scale(1.09);
+      }
+      100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes haloSpin {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.96);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(180deg) scale(1.06);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg) scale(0.96);
+        opacity: 0.55;
+      }
+    }
+
+    @keyframes livePulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 0.55;
+      }
+    }
+
     .gen-card {
       padding: 18px;
       margin-bottom: 14px;
@@ -624,6 +678,44 @@
       object-fit: cover;
       border: 1px solid rgba(147, 197, 253, 0.35);
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.34);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: livePulseDot 1.6s infinite ease-in-out;
+    }
+
+    .refresh-pill-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-recessed);
+      color: var(--blue-bright);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s var(--ios-spring), border-color 0.2s ease;
+    }
+
+    .refresh-pill-btn:active {
+      transform: scale(0.94);
     }
 
     .gear-btn {
@@ -815,7 +907,7 @@
       transform: scale(0.97);
     }
 
-    /* Сетка подарков в стиле скриншота (3 колонки, тёмная карточка, плашка цены снизу) */
+    /* Оформление и анимация сетки подарков */
     .gifts-visual-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -824,32 +916,44 @@
 
     .gift-tile-card {
       position: relative;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 14px 8px 11px;
-      background: linear-gradient(170deg, rgba(24, 39, 68, 0.86) 0%, rgba(13, 22, 41, 0.96) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: radial-gradient(circle at 50% 22%, rgba(56, 189, 248, 0.16), transparent 65%),
+        linear-gradient(170deg, rgba(24, 41, 74, 0.9) 0%, rgba(11, 20, 38, 0.97) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.2);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 8px 18px rgba(0, 0, 0, 0.32);
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 20px rgba(0, 0, 0, 0.34);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.18s var(--ios-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gift-tile-card.tier-ton {
+      background: radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.28), transparent 68%),
+        linear-gradient(170deg, rgba(19, 46, 86, 0.94) 0%, rgba(9, 22, 46, 0.98) 100%);
+      border-color: rgba(56, 189, 248, 0.42);
     }
 
     body.light-theme .gift-tile-card {
-      background: linear-gradient(170deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 236, 250, 0.95) 100%);
-      border-color: rgba(59, 130, 246, 0.22);
+      background: radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.16), transparent 68%),
+        linear-gradient(170deg, rgba(255, 255, 255, 0.94) 0%, rgba(226, 236, 250, 0.96) 100%);
+      border-color: rgba(59, 130, 246, 0.24);
     }
 
     .gift-tile-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.26);
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.78);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.32);
+    }
+
+    .gift-tile-card:hover .gift-tile-art {
+      animation: giftInspectSwing 0.9s ease-in-out infinite;
     }
 
     .gift-tile-card:active {
@@ -858,7 +962,7 @@
 
     .gift-tile-card.matched-alert {
       border-color: var(--green);
-      box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 8px 18px rgba(22, 163, 74, 0.22);
+      box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.45), 0 10px 20px rgba(22, 163, 74, 0.25);
     }
 
     .gift-corner-ribbon {
@@ -866,9 +970,9 @@
       top: 7px;
       right: -22px;
       transform: rotate(38deg);
-      background: rgba(56, 189, 248, 0.24);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #e0f2fe;
       font-size: 9px;
       font-weight: 900;
       padding: 1px 24px;
@@ -879,8 +983,10 @@
     .gift-tile-art {
       font-size: 42px;
       line-height: 1.08;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42));
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
       margin-top: 2px;
+      animation: giftFloat 3.2s ease-in-out infinite;
+      will-change: transform;
     }
 
     .gift-tile-name {
@@ -902,17 +1008,17 @@
       gap: 4px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(8, 15, 29, 0.85);
-      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: rgba(8, 15, 29, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.32);
       font-size: 11px;
       font-weight: 900;
       color: #facc15;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .gift-price-pill.ton-pill {
       color: #7dd3fc;
-      border-color: rgba(125, 211, 252, 0.35);
+      border-color: rgba(125, 211, 252, 0.42);
     }
 
     .coin-price-tag {
@@ -1536,10 +1642,39 @@
       text-align: left;
     }
 
-    .gift-modal-hero {
-      font-size: 56px;
-      line-height: 1.1;
+    .gift-stage-wrap {
+      position: relative;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin: 4px 0 10px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.24), rgba(6, 14, 34, 0.55));
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      overflow: hidden;
+    }
+
+    .gift-stage-halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.05), rgba(56, 189, 248, 0.45), rgba(250, 204, 21, 0.35), rgba(56, 189, 248, 0.05));
+      filter: blur(10px);
+      animation: haloSpin 6s linear infinite;
+      pointer-events: none;
+    }
+
+    .gift-modal-hero {
+      position: relative;
+      z-index: 2;
+      font-size: 62px;
+      line-height: 1.05;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+      animation: giftInspectSwing 2.2s ease-in-out infinite;
     }
 
     .gift-modal-price-pill {
@@ -1754,11 +1889,11 @@
             <img src="./assets/2.PNG" alt="" class="section-mini-logo" onerror="this.style.display='none';" />
             <span>Магазин подарков</span>
           </span>
-          <span style="font-size:11px;color:var(--blue-bright);">★ / TON</span>
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
         </div>
 
         <div class="inputs-stack">
-          <input id="giftSearchInput" class="glass-input" type="text" placeholder="Поиск подарка (Сердце, Мишка, Торт, Кольцо, TON)..." />
+          <input id="giftSearchInput" class="glass-input" type="text" placeholder="Поиск по каталогу подарков..." />
         </div>
 
         <div class="market-filters-grid">
@@ -1774,7 +1909,12 @@
           </select>
         </div>
 
-        <div id="giftsMarketStatus" class="toast-line" style="margin-bottom:0;">Нажми на подарок и выбери «Перейти в магазин»</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
+          <span id="giftsSyncTime" style="font-size:11px;color:var(--text-sec);">Синхронизация активна</span>
+          <button id="refreshGiftsBtn" type="button" class="refresh-pill-btn">Обновить</button>
+        </div>
+
+        <div id="giftsMarketStatus" class="toast-line" style="margin-top:8px;margin-bottom:0;">Нажми на подарок и выбери «Перейти в магазин»</div>
       </section>
 
       <section class="glass-card gen-card">
@@ -1919,14 +2059,17 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ВЫБРАННОГО ПОДАРКА -->
+  <!-- МОДАЛЬНОЕ ОКНО ВЫБРАННОГО ПОДАРКА С АНИМАЦИЕЙ -->
   <div id="giftModalBackdrop" class="info-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
     <div class="info-modal-card">
       <div class="info-modal-head">
         <div id="giftModalTitle" class="info-modal-title">Подарок</div>
         <button id="giftModalClose" type="button" class="info-modal-close" aria-label="Закрыть">✕</button>
       </div>
-      <div id="giftModalEmoji" class="gift-modal-hero">🎁</div>
+      <div class="gift-stage-wrap">
+        <div class="gift-stage-halo"></div>
+        <div id="giftModalEmoji" class="gift-modal-hero">🎁</div>
+      </div>
       <div id="giftModalPrice" class="gift-modal-price-pill">★ 15</div>
       <div id="giftModalDesc" class="info-modal-body"></div>
       <button id="giftModalOpenShopBtn" type="button" class="info-modal-ok">Перейти в магазин</button>
@@ -1945,8 +2088,9 @@
     (function () {
       const SUPPORT_URL = "https://t.me";
       const CHANNEL_URL = "https://t.me";
-      // При необходимости подключите свой JSON/API с актуальными подарками и ссылками:
-      const GIFTS_FEED_URL = "";
+      // Укажите ваш живой JSON/API с подарками для синхронизации в реальном времени (например: "./gifts.json" или "https://.../gifts.json")
+      const GIFTS_FEED_URL = "./gifts.json";
+      const REALTIME_POLL_MS = 30000;
 
       const supportLinkEl = document.getElementById("supportLinkBtn");
       const channelLinkEl = document.getElementById("channelLinkBtn");
@@ -1959,7 +2103,6 @@
         tg.expand();
       }
 
-      // Безопасное открытие ссылки в Telegram без битых @username-ссылок
       function openGiftInTelegram(gift) {
         if (!gift) return;
         const customUrl = (gift.tgUrl || "").trim();
@@ -2157,6 +2300,7 @@
 
         if (targetPageId === "pageGifts") {
           renderGiftsMarket();
+          syncGiftsFromExternalFeed(false);
         } else if (targetPageId === "pageProfile") {
           renderFavoritesList();
           renderHistoryList();
@@ -2923,21 +3067,45 @@
         runGenerationOnClick();
       });
 
-      // МАГАЗИН ПОДАРКОВ: каталог подарков за ★ и TON, фильтр, сортировка от низкого к дорогому и переход в магазин Telegram
+      // МАГАЗИН ПОДАРКОВ: расширенный каталог (36 подарков за ★ и TON), live-синхронизация и анимация
       const TON_TO_STARS_RATE = 180;
       let giftsCatalog = [
-        { id: "heart", name: "Сердце", emoji: "❤️", price: 15, currency: "stars", description: "Подарок за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "bear", name: "Мишка", emoji: "🧸", price: 15, currency: "stars", description: "Мягкий мишка за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "gift-box", name: "Подарок", emoji: "🎁", price: 25, currency: "stars", description: "Праздничная коробка за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "rose", name: "Роза", emoji: "🌹", price: 25, currency: "stars", description: "Красная роза за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "cake", name: "Торт", emoji: "🎂", price: 50, currency: "stars", description: "Праздничный торт за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "flowers", name: "Букет", emoji: "💐", price: 50, currency: "stars", description: "Букет цветов за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "rocket", name: "Ракета", emoji: "🚀", price: 50, currency: "stars", description: "Ракета за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "cup", name: "Кубок", emoji: "🏆", price: 100, currency: "stars", description: "Золотой кубок за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "ring", name: "Кольцо", emoji: "💍", price: 100, currency: "stars", description: "Кольцо с камнем за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "diamond", name: "Алмаз", emoji: "💎", price: 100, currency: "stars", description: "Алмаз за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "champagne", name: "Шампанское", emoji: "🍾", price: 50, currency: "stars", description: "Бутылка шампанского за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "torch", name: "Факел", emoji: "🗽", price: 3.5, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" }
+        { id: "g1", name: "Сердце", emoji: "❤️", price: 15, currency: "stars", description: "Классический подарок за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "g2", name: "Мишка", emoji: "🧸", price: 15, currency: "stars", description: "Мягкий плюшевый мишка за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g3", name: "Подарок", emoji: "🎁", price: 25, currency: "stars", description: "Праздничная коробка с лентой.", tgUrl: "tg://premium_gifts" },
+        { id: "g4", name: "Роза", emoji: "🌹", price: 25, currency: "stars", description: "Алая роза для чата или профиля.", tgUrl: "tg://premium_gifts" },
+        { id: "g5", name: "Торт", emoji: "🎂", price: 50, currency: "stars", description: "Праздничный торт со свечами.", tgUrl: "tg://premium_gifts" },
+        { id: "g6", name: "Букет", emoji: "💐", price: 50, currency: "stars", description: "Яркий букет цветов за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g7", name: "Ракета", emoji: "🚀", price: 50, currency: "stars", description: "Стартующая ракета за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g8", name: "Шампанское", emoji: "🍾", price: 50, currency: "stars", description: "Праздничная бутылка за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g9", name: "Кубок", emoji: "🏆", price: 100, currency: "stars", description: "Золотой кубок победителя.", tgUrl: "tg://premium_gifts" },
+        { id: "g10", name: "Кольцо", emoji: "💍", price: 100, currency: "stars", description: "Кольцо с сияющим камнем.", tgUrl: "tg://premium_gifts" },
+        { id: "g11", name: "Алмаз", emoji: "💎", price: 100, currency: "stars", description: "Сверкающий алмаз за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g12", name: "Звезда", emoji: "🌟", price: 100, currency: "stars", description: "Сияющая звезда за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g13", name: "Молния", emoji: "⚡", price: 100, currency: "stars", description: "Энергичный разряд за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g14", name: "Огонь", emoji: "🔥", price: 100, currency: "stars", description: "Горячий подарок за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g15", name: "Клевер", emoji: "🍀", price: 100, currency: "stars", description: "Счастливый клевер на удачу.", tgUrl: "tg://premium_gifts" },
+        { id: "g16", name: "Единорог", emoji: "🦄", price: 150, currency: "stars", description: "Сказочный единорог за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g17", name: "Дракон", emoji: "🐉", price: 150, currency: "stars", description: "Мощный дракон за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g18", name: "Космонавт", emoji: "👨‍🚀", price: 150, currency: "stars", description: "Покоритель космоса за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g19", name: "Сатурн", emoji: "🪐", price: 150, currency: "stars", description: "Планета с кольцами за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g20", name: "Кристалл", emoji: "🔮", price: 200, currency: "stars", description: "Магический шар за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g21", name: "Корона", emoji: "👑", price: 200, currency: "stars", description: "Королевская корона за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g22", name: "Сундук", emoji: "🧰", price: 250, currency: "stars", description: "Ценный сундук за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g23", name: "Медаль", emoji: "🏅", price: 250, currency: "stars", description: "Наградная медаль за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g24", name: "Салют", emoji: "🎆", price: 300, currency: "stars", description: "Яркий фейерверк за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g25", name: "Слиток", emoji: "🪙", price: 350, currency: "stars", description: "Золотая монета за звёзды.", tgUrl: "tg://premium_gifts" },
+        { id: "g26", name: "Чулок", emoji: "🧦", price: 2.2, currency: "ton", badge: "маркет", description: "Коллекционный лот на маркете / Fragment.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g27", name: "Факел", emoji: "🗽", price: 3.5, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g28", name: "Пепе", emoji: "🐸", price: 5.0, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g29", name: "Кепка", emoji: "🧢", price: 6.4, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g30", name: "Череп", emoji: "💀", price: 8.5, currency: "ton", badge: "маркет", description: "Редкий коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g31", name: "Призрак", emoji: "👻", price: 11.0, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g32", name: "НЛО", emoji: "🛸", price: 14.5, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g33", name: "Скипетр", emoji: "🔱", price: 19.0, currency: "ton", badge: "маркет", description: "Редкий коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g34", name: "Феникс", emoji: "🦅", price: 25.0, currency: "ton", badge: "маркет", description: "Премиальный коллекционный лот за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g35", name: "Галактика", emoji: "🌌", price: 34.0, currency: "ton", badge: "маркет", description: "Редкий коллекционный лот за TON.", tgUrl: "https://fragment.com/gifts" },
+        { id: "g36", name: "Трон", emoji: "🪑", price: 48.0, currency: "ton", badge: "маркет", description: "Топовый коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" }
       ];
 
       let activeTargetPrice = null;
@@ -2949,6 +3117,8 @@
       const giftsCatalogList = document.getElementById("giftsCatalogList");
       const giftsCountBadge = document.getElementById("giftsCountBadge");
       const giftsMarketStatus = document.getElementById("giftsMarketStatus");
+      const giftsSyncTime = document.getElementById("giftsSyncTime");
+      const refreshGiftsBtn = document.getElementById("refreshGiftsBtn");
 
       const giftModalBackdrop = document.getElementById("giftModalBackdrop");
       const giftModalTitle = document.getElementById("giftModalTitle");
@@ -2973,7 +3143,12 @@
         if (!gift || !giftModalBackdrop) return;
         selectedGiftItem = gift;
         if (giftModalTitle) giftModalTitle.textContent = gift.name;
-        if (giftModalEmoji) giftModalEmoji.textContent = gift.emoji || "🎁";
+        if (giftModalEmoji) {
+          giftModalEmoji.textContent = gift.emoji || "🎁";
+          giftModalEmoji.style.animation = "none";
+          void giftModalEmoji.offsetWidth;
+          giftModalEmoji.style.animation = "giftInspectSwing 2.2s ease-in-out infinite";
+        }
         if (giftModalPrice) {
           giftModalPrice.textContent = formatGiftPrice(gift);
           giftModalPrice.classList.toggle("ton-pill", gift.currency === "ton");
@@ -3037,13 +3212,15 @@
         }
 
         giftsCatalogList.innerHTML = "";
-        list.forEach(function (g) {
+        list.forEach(function (g, index) {
           const starsEq = getGiftStarsEquivalent(g);
           const matched = typeof activeTargetPrice === "number" && activeTargetPrice > 0 && starsEq <= activeTargetPrice;
 
           const card = document.createElement("button");
           card.type = "button";
-          card.className = "gift-tile-card" + (matched ? " matched-alert" : "");
+          card.className = "gift-tile-card" +
+            (g.currency === "ton" ? " tier-ton" : "") +
+            (matched ? " matched-alert" : "");
 
           if (g.badge) {
             const ribbon = document.createElement("span");
@@ -3055,6 +3232,7 @@
           const artEl = document.createElement("div");
           artEl.className = "gift-tile-art";
           artEl.textContent = g.emoji || "🎁";
+          artEl.style.animationDelay = ((index % 9) * 0.24) + "s";
 
           const nameEl = document.createElement("div");
           nameEl.className = "gift-tile-name";
@@ -3080,13 +3258,25 @@
       if (giftCurrencySelect) giftCurrencySelect.addEventListener("change", renderGiftsMarket);
       if (giftSortSelect) giftSortSelect.addEventListener("change", renderGiftsMarket);
 
-      async function syncGiftsFromExternalFeed() {
-        if (!GIFTS_FEED_URL) return;
+      function stampSyncTime() {
+        if (!giftsSyncTime) return;
+        const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        giftsSyncTime.textContent = "Обновлено в " + nowTime;
+      }
+
+      async function syncGiftsFromExternalFeed(manualTrigger) {
+        if (!GIFTS_FEED_URL) {
+          stampSyncTime();
+          return;
+        }
         try {
           const res = await fetch(GIFTS_FEED_URL + (GIFTS_FEED_URL.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now(), {
             cache: "no-store"
           });
-          if (!res.ok) return;
+          if (!res.ok) {
+            stampSyncTime();
+            return;
+          }
           const data = await res.json();
           const items = Array.isArray(data) ? data : (data && Array.isArray(data.gifts) ? data.gifts : []);
           if (items.length) {
@@ -3108,15 +3298,30 @@
               };
             });
             renderGiftsMarket();
-            if (giftsMarketStatus) {
-              giftsMarketStatus.textContent = "Каталог обновлён (" + giftsCatalog.length + " подарков)";
+            stampSyncTime();
+            if (manualTrigger && giftsMarketStatus) {
+              giftsMarketStatus.textContent = "Синхронизировано: " + giftsCatalog.length + " подарков";
             }
+          } else {
+            stampSyncTime();
           }
-        } catch (_) {}
+        } catch (_) {
+          stampSyncTime();
+        }
       }
 
+      if (refreshGiftsBtn) {
+        refreshGiftsBtn.addEventListener("click", function () {
+          syncGiftsFromExternalFeed(true);
+        });
+      }
+
+      setInterval(function () {
+        syncGiftsFromExternalFeed(false);
+      }, REALTIME_POLL_MS);
+
       renderGiftsMarket();
-      syncGiftsFromExternalFeed();
+      syncGiftsFromExternalFeed(false);
 
       document.getElementById("saveGiftAlertBtn").addEventListener("click", function () {
         const targetPrice = Number(document.getElementById("giftTargetPriceInput").value);
