@@ -104,7 +104,6 @@
       font-weight: 800;
     }
 
-    /* Splash экран с логотипом NicUp */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -190,6 +189,37 @@
       padding: 6px 2px 12px;
       margin-bottom: 6px;
       background: transparent;
+    }
+
+    .header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-arrow-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 18px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
+    }
+
+    .back-arrow-btn.show {
+      display: inline-flex;
+    }
+
+    .back-arrow-btn:active {
+      transform: scale(0.92);
     }
 
     .header-right {
@@ -288,7 +318,6 @@
         0 14px 32px rgba(0, 0, 0, 0.22);
     }
 
-    /* Квадратные кнопки разделов на главном экране */
     .hub-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -318,9 +347,8 @@
       transition: transform 0.22s var(--ios-spring), border-color 0.2s ease, background 0.2s ease;
     }
 
-    .square-hub-btn.active {
-      border-color: rgba(56, 189, 248, 0.72);
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.34), var(--glass-surface));
+    .square-hub-btn:hover {
+      border-color: rgba(56, 189, 248, 0.65);
     }
 
     .square-hub-btn:active {
@@ -353,6 +381,15 @@
       line-height: 1.3;
       color: var(--text-sec);
       margin-top: 4px;
+    }
+
+    .page-screen {
+      display: none;
+    }
+
+    .page-screen.active {
+      display: block;
+      animation: fadeSlide 0.25s ease;
     }
 
     .ad-banner {
@@ -444,14 +481,6 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.35),
         0 6px 14px rgba(29, 78, 216, 0.42);
-    }
-
-    .tab-view {
-      display: none;
-    }
-    .tab-view.active {
-      display: block;
-      animation: fadeSlide 0.25s ease;
     }
 
     @keyframes fadeSlide {
@@ -1138,7 +1167,6 @@
   </style>
 </head>
 <body>
-  <!-- Экран открытия с логотипом NicUp -->
   <div id="splashScreen" class="splash-screen" aria-hidden="true">
     <div class="splash-logo">
       <span class="brand-nic">Nic</span><span class="brand-up">Up</span>
@@ -1152,10 +1180,13 @@
 
   <div class="app-wrap">
     <header class="top-header">
-      <div id="headerLogoBtn" class="brand-logo" aria-label="NicUp" style="cursor:pointer;">
-        <span class="brand-wordmark">
-          <span class="brand-nic">Nic</span><span class="brand-up">Up</span>
-        </span>
+      <div class="header-left">
+        <button id="backArrowBtn" type="button" class="back-arrow-btn" title="Главное меню" aria-label="Главное меню">←</button>
+        <div id="headerLogoBtn" class="brand-logo" aria-label="NicUp" style="cursor:pointer;">
+          <span class="brand-wordmark">
+            <span class="brand-nic">Nic</span><span class="brand-up">Up</span>
+          </span>
+        </div>
       </div>
 
       <div class="header-right">
@@ -1167,7 +1198,8 @@
       </div>
     </header>
 
-    <main id="tabHome" class="tab-view active">
+    <!-- ГЛАВНАЯ СТРАНИЦА (ТОЛЬКО БАННЕР И КВАДРАТНЫЕ КНОПКИ РАЗДЕЛОВ) -->
+    <main id="pageHome" class="page-screen active">
       <a id="adBanner" class="ad-banner" href="https://t.me" target="_blank" rel="noopener">
         <div class="ad-top">
           <span class="ad-tag">Реклама</span>
@@ -1177,9 +1209,8 @@
         <span class="ad-cta">Перейти →</span>
       </a>
 
-      <!-- Квадратные кнопки выбора раздела -->
       <section class="hub-grid" aria-label="Разделы приложения">
-        <button id="hubGenBtn" type="button" class="square-hub-btn active" data-section="generator">
+        <button id="hubGenBtn" type="button" class="square-hub-btn" data-open-page="pageGenerator">
           <span class="square-hub-icon">@</span>
           <div>
             <div id="hubGenTitle" class="square-hub-title">Генератор юзернеймов</div>
@@ -1187,7 +1218,7 @@
           </div>
         </button>
 
-        <button id="hubGiftsBtn" type="button" class="square-hub-btn" data-section="gifts">
+        <button id="hubGiftsBtn" type="button" class="square-hub-btn" data-open-page="pageGifts">
           <span class="square-hub-icon">🎁</span>
           <div>
             <div id="hubGiftsTitle" class="square-hub-title">Магазин подарков</div>
@@ -1195,7 +1226,7 @@
           </div>
         </button>
 
-        <button id="hubP2pBtn" type="button" class="square-hub-btn" data-section="p2p">
+        <button id="hubP2pBtn" type="button" class="square-hub-btn" data-open-page="pageP2p">
           <span class="square-hub-icon">⚡</span>
           <div>
             <div id="hubP2pTitle" class="square-hub-title">Дешёвые предложения P2P</div>
@@ -1203,7 +1234,7 @@
           </div>
         </button>
 
-        <button id="hubFragmentBtn" type="button" class="square-hub-btn" data-section="fragment">
+        <button id="hubFragmentBtn" type="button" class="square-hub-btn" data-open-page="pageFragment">
           <span class="square-hub-icon">◈</span>
           <div>
             <div id="hubFragmentTitle" class="square-hub-title">Юз маркет Фрагмент</div>
@@ -1211,130 +1242,130 @@
           </div>
         </button>
       </section>
+    </main>
 
-      <!-- РАЗДЕЛ 1: ГЕНЕРАТОР ЮЗЕРНЕЙМОВ -->
-      <div id="sectionGenerator">
-        <section class="glass-card gen-card">
-          <div class="section-title">
-            <span id="genSectionTitle">Генератор юзернеймов</span>
-            <button id="gearToggleBtn" type="button" class="gear-btn" title="Скрыть/показать настройки генератора" aria-label="Настройки генератора">⚙</button>
+    <!-- СТРАНИЦА РАЗДЕЛА 1: ГЕНЕРАТОР ЮЗЕРНЕЙМОВ -->
+    <section id="pageGenerator" class="page-screen">
+      <section class="glass-card gen-card">
+        <div class="section-title">
+          <span id="genSectionTitle">Генератор юзернеймов</span>
+          <button id="gearToggleBtn" type="button" class="gear-btn" title="Скрыть/показать настройки генератора" aria-label="Настройки генератора">⚙</button>
+        </div>
+
+        <div id="genOptionsPanel" class="gen-options-panel">
+          <div class="control-group">
+            <div class="control-label">
+              <span id="lenTextLabel">Длина ника</span>
+              <span id="lenLabel" class="length-val">7 символов</span>
+            </div>
+            <input id="lenRange" type="range" min="5" max="15" value="7" />
           </div>
 
-          <div id="genOptionsPanel" class="gen-options-panel">
-            <div class="control-group">
-              <div class="control-label">
-                <span id="lenTextLabel">Длина ника</span>
-                <span id="lenLabel" class="length-val">7 символов</span>
-              </div>
-              <input id="lenRange" type="range" min="5" max="15" value="7" />
-            </div>
-
-            <div class="inputs-stack">
-              <input id="prefixInput" class="glass-input" type="text" maxlength="12" placeholder="Ключевое слово (необязательно)" />
-              <input id="excludeInput" class="glass-input" type="text" maxlength="40" placeholder="Исключить буквы или слова (напр: z, q, xna)" />
-            </div>
-
-            <div class="toggles-row">
-              <button id="toggleDigits" type="button" class="pill-toggle active">Цифры 0–9</button>
-              <button id="toggleUnderscore" type="button" class="pill-toggle">Подчёркивание _</button>
-            </div>
-
-            <div class="toggles-row">
-              <button id="toggleFragment" type="button" class="pill-toggle active">Фрагмент</button>
-              <button id="toggleOnlyFree" type="button" class="pill-toggle">Только свободные</button>
-            </div>
-
-            <div class="single-toggle-row">
-              <button id="toggleNoAt" type="button" class="pill-toggle">Копировать без @</button>
-            </div>
-
-            <div class="mode-switch-row">
-              <button id="uniqueBtn" type="button" class="mode-pill-btn active">Уникальные</button>
-              <button id="randomBtn" type="button" class="mode-pill-btn">Случайные</button>
-            </div>
+          <div class="inputs-stack">
+            <input id="prefixInput" class="glass-input" type="text" maxlength="12" placeholder="Ключевое слово (необязательно)" />
+            <input id="excludeInput" class="glass-input" type="text" maxlength="40" placeholder="Исключить буквы или слова (напр: z, q, xna)" />
           </div>
 
-          <button id="generateBtn" type="button" class="generate-main-btn">Сгенерировать</button>
-        </section>
-
-        <!-- Блок NC Coin и тарифов генерации -->
-        <section id="ncCoinBox" class="glass-card gen-card">
-          <div class="section-title">
-            <span>NC Coin</span>
-            <span id="ncCoinBoxVal" style="color:var(--amber);">100 NC</span>
+          <div class="toggles-row">
+            <button id="toggleDigits" type="button" class="pill-toggle active">Цифры 0–9</button>
+            <button id="toggleUnderscore" type="button" class="pill-toggle">Подчёркивание _</button>
           </div>
-          <button id="packOrdinaryBtn" type="button" class="coin-pack-btn">
-            <span>10 обычных юзернеймов</span>
-            <span class="coin-price-tag">20 монет</span>
-          </button>
-          <button id="packUniqueBtn" type="button" class="coin-pack-btn">
-            <span>10 уникальных</span>
-            <span class="coin-price-tag">50 монет</span>
-          </button>
-          <button id="addDemoCoinsBtn" type="button" class="mini-clear-btn" style="margin-top:8px;width:100%;padding:8px;">+100 тестовых NC Coin</button>
-        </section>
 
-        <div id="toastLine" class="toast-line">Выбери режим и нажми «Сгенерировать»</div>
+          <div class="toggles-row">
+            <button id="toggleFragment" type="button" class="pill-toggle active">Фрагмент</button>
+            <button id="toggleOnlyFree" type="button" class="pill-toggle">Только свободные</button>
+          </div>
 
-        <div id="pendingCheckBar" class="pending-bar">
-          <span id="pendingCheckLabel">Проверяешь: @nick</span>
-          <div class="pending-bar-btns">
-            <button id="pendingBusyBtn" type="button" class="busy-pill">Занят</button>
-            <button id="pendingDismissBtn" type="button" class="mini-clear-btn">Скрыть</button>
+          <div class="single-toggle-row">
+            <button id="toggleNoAt" type="button" class="pill-toggle">Копировать без @</button>
+          </div>
+
+          <div class="mode-switch-row">
+            <button id="uniqueBtn" type="button" class="mode-pill-btn active">Уникальные</button>
+            <button id="randomBtn" type="button" class="mode-pill-btn">Случайные</button>
           </div>
         </div>
 
-        <section id="resultsCard" class="glass-card results-card"></section>
+        <button id="generateBtn" type="button" class="generate-main-btn">Сгенерировать</button>
+      </section>
+
+      <section id="ncCoinBox" class="glass-card gen-card">
+        <div class="section-title">
+          <span>NC Coin</span>
+          <span id="ncCoinBoxVal" style="color:var(--amber);">100 NC</span>
+        </div>
+        <button id="packOrdinaryBtn" type="button" class="coin-pack-btn">
+          <span>10 обычных юзернеймов</span>
+          <span class="coin-price-tag">20 монет</span>
+        </button>
+        <button id="packUniqueBtn" type="button" class="coin-pack-btn">
+          <span>10 уникальных</span>
+          <span class="coin-price-tag">50 монет</span>
+        </button>
+        <button id="addDemoCoinsBtn" type="button" class="mini-clear-btn" style="margin-top:8px;width:100%;padding:8px;">+100 тестовых NC Coin</button>
+      </section>
+
+      <div id="toastLine" class="toast-line">Выбери режим и нажми «Сгенерировать»</div>
+
+      <div id="pendingCheckBar" class="pending-bar">
+        <span id="pendingCheckLabel">Проверяешь: @nick</span>
+        <div class="pending-bar-btns">
+          <button id="pendingBusyBtn" type="button" class="busy-pill">Занят</button>
+          <button id="pendingDismissBtn" type="button" class="mini-clear-btn">Скрыть</button>
+        </div>
       </div>
 
-      <!-- РАЗДЕЛ 2: МАГАЗИН ПОДАРКОВ -->
-      <div id="sectionGifts" style="display:none;">
-        <section class="glass-card gen-card">
-          <div class="section-title">
-            <span>Магазин подарков</span>
-            <span style="font-size:11px;color:var(--blue-bright);">Авто-уведомление</span>
-          </div>
-          <div class="settings-desc">
-            Укажи желаемую стоимость подарка. Когда появится подарок по этой цене или дешевле, бот отправит тебе уведомление.
-          </div>
-          <div class="inputs-stack">
-            <input id="giftTargetPriceInput" class="glass-input" type="number" min="1" placeholder="Максимальная цена подарка (например: 150)" />
-            <input id="giftBotWebhookInput" class="glass-input" type="url" placeholder="Webhook / endpoint бота (необязательно)" />
-          </div>
-          <button id="saveGiftAlertBtn" type="button" class="generate-main-btn">Сохранить цену и проверить подарки</button>
-          <div id="giftAlertStatus" class="toast-line" style="margin-top:10px;margin-bottom:0;"></div>
-        </section>
+      <section id="resultsCard" class="glass-card results-card"></section>
+    </section>
 
-        <section class="glass-card gen-card">
-          <div class="section-title"><span>Доступные подарки</span></div>
-          <div id="giftsCatalogList"></div>
-        </section>
-      </div>
+    <!-- СТРАНИЦА РАЗДЕЛА 2: МАГАЗИН ПОДАРКОВ -->
+    <section id="pageGifts" class="page-screen">
+      <section class="glass-card gen-card">
+        <div class="section-title">
+          <span>Магазин подарков</span>
+          <span style="font-size:11px;color:var(--blue-bright);">Авто-уведомление</span>
+        </div>
+        <div class="settings-desc">
+          Укажи желаемую стоимость подарка. Когда появится подарок по этой цене или дешевле, бот отправит тебе уведомление.
+        </div>
+        <div class="inputs-stack">
+          <input id="giftTargetPriceInput" class="glass-input" type="number" min="1" placeholder="Максимальная цена подарка (например: 150)" />
+          <input id="giftBotWebhookInput" class="glass-input" type="url" placeholder="Webhook / endpoint бота (необязательно)" />
+        </div>
+        <button id="saveGiftAlertBtn" type="button" class="generate-main-btn">Сохранить цену и проверить подарки</button>
+        <div id="giftAlertStatus" class="toast-line" style="margin-top:10px;margin-bottom:0;"></div>
+      </section>
 
-      <!-- РАЗДЕЛ 3: ДЕШЁВЫЕ ПРЕДЛОЖЕНИЯ P2P -->
-      <div id="sectionP2p" style="display:none;">
-        <section class="glass-card gen-card">
-          <div class="section-title">
-            <span>Дешёвые предложения P2P</span>
-            <span style="font-size:11px;color:var(--green);">TON / USDT</span>
-          </div>
-          <div id="p2pOffersList"></div>
-        </section>
-      </div>
+      <section class="glass-card gen-card">
+        <div class="section-title"><span>Доступные подарки</span></div>
+        <div id="giftsCatalogList"></div>
+      </section>
+    </section>
 
-      <!-- РАЗДЕЛ 4: ЮЗ МАРКЕТ ФРАГМЕНТ -->
-      <div id="sectionFragment" style="display:none;">
-        <section class="glass-card gen-card">
-          <div class="section-title">
-            <span>Юз маркет Фрагмент</span>
-            <span style="font-size:11px;color:var(--amber);">Fragment</span>
-          </div>
-          <div id="fragmentLotsList"></div>
-        </section>
-      </div>
-    </main>
+    <!-- СТРАНИЦА РАЗДЕЛА 3: ДЕШЁВЫЕ ПРЕДЛОЖЕНИЯ P2P -->
+    <section id="pageP2p" class="page-screen">
+      <section class="glass-card gen-card">
+        <div class="section-title">
+          <span>Дешёвые предложения P2P</span>
+          <span style="font-size:11px;color:var(--green);">TON / USDT</span>
+        </div>
+        <div id="p2pOffersList"></div>
+      </section>
+    </section>
 
-    <section id="tabProfile" class="tab-view">
+    <!-- СТРАНИЦА РАЗДЕЛА 4: ЮЗ МАРКЕТ ФРАГМЕНТ -->
+    <section id="pageFragment" class="page-screen">
+      <section class="glass-card gen-card">
+        <div class="section-title">
+          <span>Юз маркет Фрагмент</span>
+          <span style="font-size:11px;color:var(--amber);">Fragment</span>
+        </div>
+        <div id="fragmentLotsList"></div>
+      </section>
+    </section>
+
+    <!-- ПРОФИЛЬ -->
+    <section id="pageProfile" class="page-screen">
       <div class="glass-card profile-card">
         <div id="profileAvatar" class="profile-avatar">N</div>
         <div id="profileName" class="profile-name">Пользователь Telegram</div>
@@ -1374,7 +1405,8 @@
       </div>
     </section>
 
-    <section id="tabSettings" class="tab-view">
+    <!-- НАСТРОЙКИ -->
+    <section id="pageSettings" class="page-screen">
       <div class="glass-card profile-section-card">
         <div class="section-title">
           <span id="langSectionTitle">Язык / Language</span>
@@ -1402,9 +1434,9 @@
 
   <div class="bottom-dock-wrap">
     <nav class="bottom-dock" aria-label="Навигация">
-      <button type="button" class="nav-pill-btn active" data-tab="tabHome">Главная</button>
-      <button type="button" class="nav-pill-btn" data-tab="tabProfile">Профиль</button>
-      <button type="button" class="nav-pill-btn" data-tab="tabSettings">Настройки</button>
+      <button type="button" class="nav-pill-btn active" data-page="pageHome">Главное меню</button>
+      <button type="button" class="nav-pill-btn" data-page="pageProfile">Профиль</button>
+      <button type="button" class="nav-pill-btn" data-page="pageSettings">Настройки</button>
     </nav>
   </div>
 
@@ -1424,13 +1456,11 @@
         tg.expand();
       }
 
-      // Splash экран с логотипом NicUp
       const splashScreen = document.getElementById("splashScreen");
       setTimeout(function () {
         if (splashScreen) splashScreen.classList.add("hidden");
       }, 1100);
 
-      // Язык (Англ / Рус / Укр)
       const LANG_STORAGE_KEY = "nicup_lang_v1";
       const I18N = {
         ru: {
@@ -1448,7 +1478,7 @@
           langDesc: "Выбери язык интерфейса: английский, русский или украинский.",
           themeSection: "Тема приложения",
           themeDesc: "Выбери оформление интерфейса. Настройка сохраняется автоматически.",
-          navHome: "Главная",
+          navHome: "Главное меню",
           navProfile: "Профиль",
           navSettings: "Настройки"
         },
@@ -1467,7 +1497,7 @@
           langDesc: "Choose interface language: English, Russian, or Ukrainian.",
           themeSection: "App Theme",
           themeDesc: "Choose interface theme. Saved automatically.",
-          navHome: "Home",
+          navHome: "Main Menu",
           navProfile: "Profile",
           navSettings: "Settings"
         },
@@ -1486,7 +1516,7 @@
           langDesc: "Оберіть мову інтерфейсу: англійську, російську або українську.",
           themeSection: "Тема застосунку",
           themeDesc: "Оберіть оформлення інтерфейсу. Налаштування зберігається автоматично.",
-          navHome: "Головна",
+          navHome: "Головне меню",
           navProfile: "Профіль",
           navSettings: "Налаштування"
         }
@@ -1529,10 +1559,10 @@
           if (el) el.textContent = mapText[id];
         });
 
-        const navMap = { tabHome: d.navHome, tabProfile: d.navProfile, tabSettings: d.navSettings };
+        const navMap = { pageHome: d.navHome, pageProfile: d.navProfile, pageSettings: d.navSettings };
         document.querySelectorAll(".nav-pill-btn").forEach(function (b) {
-          const t = b.getAttribute("data-tab");
-          if (navMap[t]) b.textContent = navMap[t];
+          const p = b.getAttribute("data-page");
+          if (navMap[p]) b.textContent = navMap[p];
         });
 
         try {
@@ -1579,70 +1609,68 @@
       applyTheme(savedTheme);
       applyLanguage(currentLang);
 
-      // Навигация между вкладками
+      // Постраничная навигация с кнопкой назад сверху слева и кнопкой «Главное меню» снизу
+      const pageScreens = document.querySelectorAll(".page-screen");
       const navBtns = document.querySelectorAll(".nav-pill-btn");
-      const tabViews = document.querySelectorAll(".tab-view");
+      const backArrowBtn = document.getElementById("backArrowBtn");
       const headerAvatarBtn = document.getElementById("headerAvatarBtn");
       const headerLogoBtn = document.getElementById("headerLogoBtn");
 
-      function openTab(targetId) {
+      function openPage(targetPageId) {
+        pageScreens.forEach(function (sec) {
+          sec.classList.toggle("active", sec.id === targetPageId);
+        });
+
+        const isHome = targetPageId === "pageHome";
+        if (backArrowBtn) {
+          backArrowBtn.classList.toggle("show", !isHome);
+        }
+
         navBtns.forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-tab") === targetId);
+          const p = b.getAttribute("data-page");
+          if (p === "pageHome") {
+            b.classList.toggle("active", isHome || ["pageGenerator", "pageGifts", "pageP2p", "pageFragment"].indexOf(targetPageId) !== -1);
+          } else {
+            b.classList.toggle("active", p === targetPageId);
+          }
         });
-        tabViews.forEach(function (v) {
-          v.classList.toggle("active", v.id === targetId);
-        });
-        if (targetId === "tabProfile") {
+
+        if (targetPageId === "pageProfile") {
           renderFavoritesList();
           renderHistoryList();
         }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
+
+      document.querySelectorAll("[data-open-page]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openPage(btn.getAttribute("data-open-page"));
+        });
+      });
 
       navBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          const targetId = btn.getAttribute("data-tab");
-          openTab(targetId);
+          openPage(btn.getAttribute("data-page"));
         });
       });
 
-      headerAvatarBtn.addEventListener("click", function () {
-        openTab("tabProfile");
-      });
+      if (backArrowBtn) {
+        backArrowBtn.addEventListener("click", function () {
+          openPage("pageHome");
+        });
+      }
 
       if (headerLogoBtn) {
         headerLogoBtn.addEventListener("click", function () {
-          openTab("tabHome");
-          switchHubSection("generator");
+          openPage("pageHome");
         });
       }
 
-      // Переключение квадратных разделов на главном экране
-      const hubButtons = document.querySelectorAll(".square-hub-btn");
-      const sectionsMap = {
-        generator: document.getElementById("sectionGenerator"),
-        gifts: document.getElementById("sectionGifts"),
-        p2p: document.getElementById("sectionP2p"),
-        fragment: document.getElementById("sectionFragment")
-      };
-
-      function switchHubSection(secName) {
-        hubButtons.forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-section") === secName);
-        });
-        Object.keys(sectionsMap).forEach(function (key) {
-          if (sectionsMap[key]) {
-            sectionsMap[key].style.display = key === secName ? "block" : "none";
-          }
-        });
-      }
-
-      hubButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          switchHubSection(btn.getAttribute("data-section"));
-        });
+      headerAvatarBtn.addEventListener("click", function () {
+        openPage("pageProfile");
       });
 
-      // NC Coin баланс и тарифы
       const COIN_STORAGE_KEY = "nicup_nc_coins_v1";
       let ncCoins = 100;
       try {
@@ -1661,8 +1689,7 @@
       updateCoinDisplay();
 
       document.getElementById("ncCoinBtn").addEventListener("click", function () {
-        openTab("tabHome");
-        switchHubSection("generator");
+        openPage("pageGenerator");
         document.getElementById("ncCoinBox").scrollIntoView({ behavior: "smooth" });
       });
 
@@ -2296,12 +2323,11 @@
         generateTenNicknames("unique", 50);
       });
 
-      // Магазин подарков: уведомление при появлении подарка за указанную цену
       const GIFTS_CATALOG = [
         { name: "Plush Pepe", price: 95, currency: "★" },
         { name: "Durov Cap", price: 180, currency: "★" },
         { name: "Loot Bag", price: 65, currency: "★" },
-        { name: "astral Shard", price: 320, currency: "★" }
+        { name: "Astral Shard", price: 320, currency: "★" }
       ];
 
       function renderGiftsCatalog(maxPrice) {
@@ -2360,7 +2386,6 @@
         }
       });
 
-      // Дешёвые предложения P2P
       const P2P_OFFERS = [
         { pair: "USDT → TON", rate: "1.00 USDT", note: "Лимит: 5 – 500", badge: "-2.1%" },
         { pair: "TON → STARS", rate: "50 ★ / 0.24 TON", note: "Мгновенно", badge: "Выгодно" },
@@ -2379,7 +2404,6 @@
         );
       }).join("");
 
-      // Юз маркет Фрагмент
       const FRAGMENT_LOTS = [
         { username: "@nova_hub", price: "45 TON", status: "На аукционе" },
         { username: "@vortex_lab", price: "28 TON", status: "Купить сейчас" },
