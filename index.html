@@ -596,7 +596,6 @@
       }
     }
 
-    /* Настоящие анимации подарков */
     @keyframes giftFloat {
       0%, 100% {
         transform: translateY(0px) rotate(0deg) scale(1);
@@ -607,47 +606,22 @@
     }
 
     @keyframes giftInspectSwing {
-      0% {
-        transform: translateY(0px) rotate(0deg) scale(1);
-      }
-      25% {
-        transform: translateY(-7px) rotate(-6deg) scale(1.08);
-      }
-      50% {
-        transform: translateY(-4px) rotate(5deg) scale(1.06);
-      }
-      75% {
-        transform: translateY(-8px) rotate(-3deg) scale(1.09);
-      }
-      100% {
-        transform: translateY(0px) rotate(0deg) scale(1);
-      }
+      0% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-7px) rotate(-6deg) scale(1.08); }
+      50% { transform: translateY(-4px) rotate(5deg) scale(1.06); }
+      75% { transform: translateY(-8px) rotate(-3deg) scale(1.09); }
+      100% { transform: translateY(0px) rotate(0deg) scale(1); }
     }
 
     @keyframes haloSpin {
-      0% {
-        transform: translate(-50%, -50%) rotate(0deg) scale(0.96);
-        opacity: 0.55;
-      }
-      50% {
-        transform: translate(-50%, -50%) rotate(180deg) scale(1.06);
-        opacity: 0.85;
-      }
-      100% {
-        transform: translate(-50%, -50%) rotate(360deg) scale(0.96);
-        opacity: 0.55;
-      }
+      0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.96); opacity: 0.55; }
+      50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) rotate(360deg) scale(0.96); opacity: 0.55; }
     }
 
     @keyframes livePulseDot {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.35);
-        opacity: 0.55;
-      }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
     }
 
     .gen-card {
@@ -907,7 +881,6 @@
       transform: scale(0.97);
     }
 
-    /* Оформление и анимация сетки подарков */
     .gifts-visual-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1638,8 +1611,20 @@
       font-weight: 600;
       color: var(--text-sec);
       line-height: 1.5;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       text-align: left;
+    }
+
+    .gift-nft-preview {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue-bright);
+      background: var(--glass-recessed);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 14px;
+      word-break: break-all;
     }
 
     .gift-stage-wrap {
@@ -2059,7 +2044,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ВЫБРАННОГО ПОДАРКА С АНИМАЦИЕЙ -->
+  <!-- МОДАЛЬНОЕ ОКНО ВЫБРАННОГО ПОДАРКА -->
   <div id="giftModalBackdrop" class="info-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
     <div class="info-modal-card">
       <div class="info-modal-head">
@@ -2072,6 +2057,7 @@
       </div>
       <div id="giftModalPrice" class="gift-modal-price-pill">★ 15</div>
       <div id="giftModalDesc" class="info-modal-body"></div>
+      <div id="giftModalNftLinkPreview" class="gift-nft-preview">https://t.me/nft/InstantRamen-14059</div>
       <button id="giftModalOpenShopBtn" type="button" class="info-modal-ok">Перейти в магазин</button>
     </div>
   </div>
@@ -2088,7 +2074,6 @@
     (function () {
       const SUPPORT_URL = "https://t.me";
       const CHANNEL_URL = "https://t.me";
-      // Укажите ваш живой JSON/API с подарками для синхронизации в реальном времени (например: "./gifts.json" или "https://.../gifts.json")
       const GIFTS_FEED_URL = "./gifts.json";
       const REALTIME_POLL_MS = 30000;
 
@@ -2103,17 +2088,35 @@
         tg.expand();
       }
 
+      function slugifyGiftName(name) {
+        const cleaned = String(name || "Gift")
+          .replace(/[^A-Za-z0-9]+/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map(function (w) {
+            return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          })
+          .join("");
+        return cleaned || "InstantRamen";
+      }
+
+      function buildGiftNftUrl(gift) {
+        if (!gift) return "https://t.me/nft/InstantRamen-14059";
+        if (gift.nftUrl && /^https:\/\/t\.me\/nft\/[A-Za-z0-9_-]+$/i.test(String(gift.nftUrl).trim())) {
+          return String(gift.nftUrl).trim();
+        }
+        const slug = String(gift.nftSlug || slugifyGiftName(gift.name)).replace(/[^A-Za-z0-9]/g, "") || "InstantRamen";
+        const numRaw = String(gift.nftId || gift.id || "14059").replace(/\D/g, "");
+        const num = numRaw || "14059";
+        return "https://t.me/nft/" + slug + "-" + num;
+      }
+
       function openGiftInTelegram(gift) {
         if (!gift) return;
-        const customUrl = (gift.tgUrl || "").trim();
-        const fallbackUrl = gift.currency === "ton" ? "https://fragment.com/gifts" : "tg://premium_gifts";
-        const targetUrl = customUrl || fallbackUrl;
+        const targetUrl = buildGiftNftUrl(gift);
 
-        if (tg && targetUrl.indexOf("tg://") === 0 && typeof tg.openLink === "function") {
-          tg.openLink(targetUrl);
-          return;
-        }
-        if (tg && targetUrl.indexOf("https://t.me/") === 0 && typeof tg.openTelegramLink === "function") {
+        if (tg && typeof tg.openTelegramLink === "function") {
           tg.openTelegramLink(targetUrl);
           return;
         }
@@ -2526,7 +2529,6 @@
         saveJsonArray(HIST_STORAGE_KEY, genHistory);
       }
 
-      // Генератор юзернеймов
       const gearToggleBtn = document.getElementById("gearToggleBtn");
       const genOptionsPanel = document.getElementById("genOptionsPanel");
       const lenRange = document.getElementById("lenRange");
@@ -3067,45 +3069,25 @@
         runGenerationOnClick();
       });
 
-      // МАГАЗИН ПОДАРКОВ: расширенный каталог (36 подарков за ★ и TON), live-синхронизация и анимация
+      // МАГАЗИН ПОДАРКОВ: каждый подарок ведёт на https://t.me/nft/<Slug>-<Номер> выбранного подарка
       const TON_TO_STARS_RATE = 180;
       let giftsCatalog = [
-        { id: "g1", name: "Сердце", emoji: "❤️", price: 15, currency: "stars", description: "Классический подарок за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
-        { id: "g2", name: "Мишка", emoji: "🧸", price: 15, currency: "stars", description: "Мягкий плюшевый мишка за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g3", name: "Подарок", emoji: "🎁", price: 25, currency: "stars", description: "Праздничная коробка с лентой.", tgUrl: "tg://premium_gifts" },
-        { id: "g4", name: "Роза", emoji: "🌹", price: 25, currency: "stars", description: "Алая роза для чата или профиля.", tgUrl: "tg://premium_gifts" },
-        { id: "g5", name: "Торт", emoji: "🎂", price: 50, currency: "stars", description: "Праздничный торт со свечами.", tgUrl: "tg://premium_gifts" },
-        { id: "g6", name: "Букет", emoji: "💐", price: 50, currency: "stars", description: "Яркий букет цветов за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g7", name: "Ракета", emoji: "🚀", price: 50, currency: "stars", description: "Стартующая ракета за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g8", name: "Шампанское", emoji: "🍾", price: 50, currency: "stars", description: "Праздничная бутылка за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g9", name: "Кубок", emoji: "🏆", price: 100, currency: "stars", description: "Золотой кубок победителя.", tgUrl: "tg://premium_gifts" },
-        { id: "g10", name: "Кольцо", emoji: "💍", price: 100, currency: "stars", description: "Кольцо с сияющим камнем.", tgUrl: "tg://premium_gifts" },
-        { id: "g11", name: "Алмаз", emoji: "💎", price: 100, currency: "stars", description: "Сверкающий алмаз за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g12", name: "Звезда", emoji: "🌟", price: 100, currency: "stars", description: "Сияющая звезда за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g13", name: "Молния", emoji: "⚡", price: 100, currency: "stars", description: "Энергичный разряд за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g14", name: "Огонь", emoji: "🔥", price: 100, currency: "stars", description: "Горячий подарок за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g15", name: "Клевер", emoji: "🍀", price: 100, currency: "stars", description: "Счастливый клевер на удачу.", tgUrl: "tg://premium_gifts" },
-        { id: "g16", name: "Единорог", emoji: "🦄", price: 150, currency: "stars", description: "Сказочный единорог за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g17", name: "Дракон", emoji: "🐉", price: 150, currency: "stars", description: "Мощный дракон за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g18", name: "Космонавт", emoji: "👨‍🚀", price: 150, currency: "stars", description: "Покоритель космоса за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g19", name: "Сатурн", emoji: "🪐", price: 150, currency: "stars", description: "Планета с кольцами за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g20", name: "Кристалл", emoji: "🔮", price: 200, currency: "stars", description: "Магический шар за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g21", name: "Корона", emoji: "👑", price: 200, currency: "stars", description: "Королевская корона за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g22", name: "Сундук", emoji: "🧰", price: 250, currency: "stars", description: "Ценный сундук за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g23", name: "Медаль", emoji: "🏅", price: 250, currency: "stars", description: "Наградная медаль за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g24", name: "Салют", emoji: "🎆", price: 300, currency: "stars", description: "Яркий фейерверк за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g25", name: "Слиток", emoji: "🪙", price: 350, currency: "stars", description: "Золотая монета за звёзды.", tgUrl: "tg://premium_gifts" },
-        { id: "g26", name: "Чулок", emoji: "🧦", price: 2.2, currency: "ton", badge: "маркет", description: "Коллекционный лот на маркете / Fragment.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g27", name: "Факел", emoji: "🗽", price: 3.5, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g28", name: "Пепе", emoji: "🐸", price: 5.0, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g29", name: "Кепка", emoji: "🧢", price: 6.4, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g30", name: "Череп", emoji: "💀", price: 8.5, currency: "ton", badge: "маркет", description: "Редкий коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g31", name: "Призрак", emoji: "👻", price: 11.0, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g32", name: "НЛО", emoji: "🛸", price: 14.5, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g33", name: "Скипетр", emoji: "🔱", price: 19.0, currency: "ton", badge: "маркет", description: "Редкий коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g34", name: "Феникс", emoji: "🦅", price: 25.0, currency: "ton", badge: "маркет", description: "Премиальный коллекционный лот за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g35", name: "Галактика", emoji: "🌌", price: 34.0, currency: "ton", badge: "маркет", description: "Редкий коллекционный лот за TON.", tgUrl: "https://fragment.com/gifts" },
-        { id: "g36", name: "Трон", emoji: "🪑", price: 48.0, currency: "ton", badge: "маркет", description: "Топовый коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" }
+        { id: "101", name: "Instant Ramen", nftSlug: "InstantRamen", nftId: "14059", emoji: "🍜", price: 2.4, currency: "ton", badge: "маркет", description: "Коллекционный подарок Instant Ramen." },
+        { id: "102", name: "Xmas Stocking", nftSlug: "XmasStocking", nftId: "209017", emoji: "🧦", price: 2.2, currency: "ton", badge: "маркет", description: "Коллекционный подарок Xmas Stocking." },
+        { id: "103", name: "Heart Locket", nftSlug: "HeartLocket", nftId: "10421", emoji: "❤️", price: 15, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "104", name: "Plush Bear", nftSlug: "PlushBear", nftId: "8831", emoji: "🧸", price: 15, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "105", name: "Gift Box", nftSlug: "GiftBox", nftId: "5512", emoji: "🎁", price: 25, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "106", name: "Red Rose", nftSlug: "RedRose", nftId: "9104", emoji: "🌹", price: 25, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "107", name: "Birthday Cake", nftSlug: "BirthdayCake", nftId: "4410", emoji: "🎂", price: 50, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "108", name: "Flower Bouquet", nftSlug: "FlowerBouquet", nftId: "7319", emoji: "💐", price: 50, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "109", name: "Rocket", nftSlug: "Rocket", nftId: "6120", emoji: "🚀", price: 50, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "110", name: "Champagne", nftSlug: "Champagne", nftId: "3902", emoji: "🍾", price: 50, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "111", name: "Trophy Cup", nftSlug: "TrophyCup", nftId: "2814", emoji: "🏆", price: 100, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "112", name: "Diamond Ring", nftSlug: "DiamondRing", nftId: "1945", emoji: "💍", price: 100, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "113", name: "Crystal Gem", nftSlug: "CrystalGem", nftId: "8472", emoji: "💎", price: 100, currency: "stars", description: "Подарок за звёзды в Telegram." },
+        { id: "114", name: "Liberty Torch", nftSlug: "LibertyTorch", nftId: "15230", emoji: "🗽", price: 3.5, currency: "ton", badge: "маркет", description: "Коллекционный подарок Liberty Torch." },
+        { id: "115", name: "Pepe Toy", nftSlug: "PepeToy", nftId: "11890", emoji: "🐸", price: 5.0, currency: "ton", badge: "маркет", description: "Коллекционный подарок Pepe Toy." },
+        { id: "116", name: "Cap", nftSlug: "Cap", nftId: "9640", emoji: "🧢", price: 6.4, currency: "ton", badge: "маркет", description: "Коллекционный подарок Cap." }
       ];
 
       let activeTargetPrice = null;
@@ -3125,6 +3107,7 @@
       const giftModalEmoji = document.getElementById("giftModalEmoji");
       const giftModalPrice = document.getElementById("giftModalPrice");
       const giftModalDesc = document.getElementById("giftModalDesc");
+      const giftModalNftLinkPreview = document.getElementById("giftModalNftLinkPreview");
       const giftModalClose = document.getElementById("giftModalClose");
       const giftModalOpenShopBtn = document.getElementById("giftModalOpenShopBtn");
 
@@ -3142,6 +3125,8 @@
       function openGiftModal(gift) {
         if (!gift || !giftModalBackdrop) return;
         selectedGiftItem = gift;
+        const nftUrl = buildGiftNftUrl(gift);
+
         if (giftModalTitle) giftModalTitle.textContent = gift.name;
         if (giftModalEmoji) {
           giftModalEmoji.textContent = gift.emoji || "🎁";
@@ -3153,7 +3138,8 @@
           giftModalPrice.textContent = formatGiftPrice(gift);
           giftModalPrice.classList.toggle("ton-pill", gift.currency === "ton");
         }
-        if (giftModalDesc) giftModalDesc.textContent = gift.description || "Перейти в магазин подарков Telegram.";
+        if (giftModalDesc) giftModalDesc.textContent = gift.description || "Открыть подарок в Telegram.";
+        if (giftModalNftLinkPreview) giftModalNftLinkPreview.textContent = nftUrl;
         giftModalBackdrop.classList.add("open");
       }
 
@@ -3172,8 +3158,9 @@
         giftModalOpenShopBtn.addEventListener("click", function () {
           if (!selectedGiftItem) return;
           const giftRef = selectedGiftItem;
+          const nftUrl = buildGiftNftUrl(giftRef);
           if (giftsMarketStatus) {
-            giftsMarketStatus.textContent = "Открываем магазин для подарка: " + giftRef.name;
+            giftsMarketStatus.textContent = "Открываем: " + nftUrl;
           }
           closeGiftModal();
           openGiftInTelegram(giftRef);
@@ -3191,7 +3178,7 @@
             const matchesText = !q ||
               String(g.name || "").toLowerCase().indexOf(q) !== -1 ||
               String(g.description || "").toLowerCase().indexOf(q) !== -1 ||
-              String(g.currency || "").toLowerCase().indexOf(q) !== -1;
+              buildGiftNftUrl(g).toLowerCase().indexOf(q) !== -1;
             return matchesCurr && matchesText;
           })
           .sort(function (a, b) {
@@ -3282,19 +3269,18 @@
           if (items.length) {
             giftsCatalog = items.map(function (it, i) {
               const curr = String(it.currency || "stars").toLowerCase() === "ton" ? "ton" : "stars";
-              const rawUrl = String(it.tgUrl || it.url || "").trim();
-              const safeUrl = rawUrl && rawUrl.toLowerCase() !== "https://t.me/gifts"
-                ? rawUrl
-                : (curr === "ton" ? "https://fragment.com/gifts" : "tg://premium_gifts");
+              const name = it.name || it.title || "Instant Ramen";
               return {
-                id: it.id || ("gift_" + i),
-                name: it.name || it.title || "Подарок",
+                id: it.id || String(1000 + i),
+                name: name,
+                nftSlug: it.nftSlug || it.slug || slugifyGiftName(name),
+                nftId: it.nftId || it.number || it.id || String(14059 + i),
+                nftUrl: it.nftUrl || it.tgUrl || it.url || "",
                 emoji: it.emoji || "🎁",
                 price: Number(it.price) || 0,
                 currency: curr,
                 badge: it.badge || "",
-                description: it.description || it.desc || "Открыть в магазине Telegram.",
-                tgUrl: safeUrl
+                description: it.description || it.desc || "Открыть подарок в Telegram."
               };
             });
             renderGiftsMarket();
@@ -3525,22 +3511,22 @@
         "1": {
           title: "1 · ГЕНЕРАТОР",
           lead: "Генератор @username: Быстрый подбор свободных и редких username под твои параметры.",
-          body: "Создавай уникальные или случайные юзернеймы длиной от 5 до 15 символов с учётом ключевых слов, цифр, нижнего подчёркивания и стоп-листа нежелательных букв или сочетаний. Режим «Уникальные» собирает читаемые и благозвучные варианты, а «Случайные» — быстрые комбинации по более низкой цене."
+          body: "Создавай уникальные или случайные юзернеймы длиной от 5 до 15 символов с учётом ключевых слов, цифр, нижнего подчёркивания и стоп-листа нежелательных букв или сочетаний."
         },
         "2": {
           title: "2 · МАГАЗИН",
-          lead: "Каталог подарков за ★ и TON с сортировкой по цене и быстрым переходом в Telegram.",
-          body: "Подбирай подарки за звёзды и TON, фильтруй их по валюте и названию, сортируй от самого низкого к самому дорогому и нажимай на нужный подарок, чтобы открыть кнопку «Перейти в магазин»."
+          lead: "Каталог подарков за ★ и TON с открытием ссылки https://t.me/nft/<Slug>-<Номер> выбранного подарка.",
+          body: "Выбирай подарок из списка и нажимай «Перейти в магазин», чтобы открыть страницу выбранного подарка в Telegram."
         },
         "3": {
           title: "3 · P2P",
-          lead: "Выгодные курсы и быстрые обмены без лишних шагов через @walt (без авторизации)",
-          body: "Сравнивай актуальные предложения по обмену GRAM, USDT, BTC и других популярных активов с наглядными лимитами, пометками о выгоде и понятными условиями сделок."
+          lead: "Выгодные курсы и быстрые обмены без лишних шагов.",
+          body: "Сравнивай актуальные предложения по обмену TON, USDT и звёзд."
         },
         "4": {
           title: "4 · FRAGMENT",
           lead: "Маркет коллекционных юзернеймов и аукционов.",
-          body: "Просматривай лоты с юзернеймами, доступными для покупки по фиксированной цене или через аукцион на площадке Fragment."
+          body: "Просматривай лоты с юзернеймами на площадке Fragment."
         }
       };
 
