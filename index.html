@@ -43,6 +43,7 @@
       --ad-border: rgba(96, 165, 250, 0.38);
 
       --ios-spring: cubic-bezier(0.22, 1.16, 0.36, 1);
+      --smooth-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     body.light-theme {
@@ -98,7 +99,7 @@
       overflow-x: hidden;
       padding: 14px 16px 104px;
       position: relative;
-      transition: background 0.25s ease, color 0.2s ease;
+      transition: background 0.35s var(--smooth-ease), color 0.25s var(--smooth-ease);
     }
 
     button,
@@ -109,6 +110,20 @@
     .ad-title,
     .nav-pill-btn {
       font-weight: 800;
+    }
+
+    button,
+    .nav-pill-btn,
+    .pill-toggle,
+    .mode-pill-btn,
+    .generate-main-btn,
+    .promo-btn,
+    .info-modal-ok {
+      transition: transform 0.22s var(--ios-spring), background 0.24s var(--smooth-ease), border-color 0.24s var(--smooth-ease), box-shadow 0.24s var(--smooth-ease), color 0.2s var(--smooth-ease);
+    }
+
+    button:active {
+      transform: scale(0.95);
     }
 
     .splash-screen {
@@ -218,11 +233,12 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 18px rgba(0, 0, 0, 0.24);
-      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
+      transition: transform 0.22s var(--ios-spring), border-color 0.2s ease;
     }
 
     .back-arrow-btn.show {
       display: inline-flex;
+      animation: fadeSlide 0.24s var(--smooth-ease);
     }
 
     .back-arrow-btn:active {
@@ -239,7 +255,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 5px 7px 5px 11px;
       border-radius: 999px;
       background: rgba(8, 15, 34, 0.85);
       border: 1.5px solid var(--titanium-border);
@@ -250,11 +266,41 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.35),
         0 8px 18px rgba(0, 0, 0, 0.28);
-      transition: transform 0.2s var(--ios-spring);
+      transition: transform 0.22s var(--ios-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.light-theme .nc-coin-badge {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .nc-coin-badge:hover {
+      border-color: var(--blue-bright);
     }
 
     .nc-coin-badge:active {
       transform: scale(0.95);
+    }
+
+    .nc-plus-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 3px 10px rgba(37, 99, 235, 0.45);
+      transition: transform 0.22s var(--ios-spring);
+    }
+
+    .nc-coin-badge:hover .nc-plus-btn {
+      transform: scale(1.12) rotate(90deg);
     }
 
     .titanium-text {
@@ -317,7 +363,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.3),
         0 8px 18px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
+      transition: transform 0.22s var(--ios-spring), border-color 0.2s ease;
     }
 
     .header-avatar-btn:active {
@@ -372,7 +418,7 @@
       overflow: hidden;
       isolation: isolate;
       transform: translateZ(0);
-      transition: transform 0.24s var(--ios-spring), border-color 0.22s ease, box-shadow 0.24s ease;
+      transition: transform 0.26s var(--ios-spring), border-color 0.22s ease, box-shadow 0.26s var(--ios-spring);
     }
 
     body.light-theme .square-hub-btn {
@@ -426,7 +472,7 @@
       border-radius: inherit;
       display: block;
       transform: scale(1.03);
-      transition: transform 0.28s var(--ios-spring);
+      transition: transform 0.32s var(--ios-spring);
     }
 
     .square-hub-btn:hover .hub-logo-img {
@@ -486,7 +532,18 @@
 
     .page-screen.active {
       display: block;
-      animation: fadeSlide 0.25s ease;
+      animation: pageSmoothIn 0.34s var(--ios-spring) both;
+    }
+
+    @keyframes pageSmoothIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .ad-banner {
@@ -506,7 +563,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.28),
         0 16px 36px rgba(3, 10, 28, 0.24);
       overflow: hidden;
-      transition: transform 0.24s var(--ios-spring), border-color 0.2s ease;
+      transition: transform 0.26s var(--ios-spring), border-color 0.22s ease;
     }
 
     .ad-banner::before {
@@ -581,8 +638,8 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes nickAppear {
@@ -685,7 +742,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s var(--ios-spring), border-color 0.2s ease;
+      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
     }
 
     .refresh-pill-btn:active {
@@ -705,7 +762,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.25s var(--ios-spring), border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.3s var(--ios-spring), border-color 0.2s ease, background 0.2s ease;
     }
 
     .gear-btn.collapsed {
@@ -718,11 +775,18 @@
     }
 
     .gen-options-panel {
-      display: block;
+      max-height: 620px;
+      opacity: 1;
+      transform: translateY(0);
+      overflow: hidden;
+      transition: max-height 0.36s var(--smooth-ease), opacity 0.26s var(--smooth-ease), transform 0.32s var(--smooth-ease);
     }
 
     .gen-options-panel.hidden {
-      display: none;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
     }
 
     .control-group {
@@ -773,12 +837,13 @@
       color: var(--text-main);
       font-size: 13px;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .glass-input:focus,
     .glass-select:focus {
       border-color: var(--blue-bright);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
     .toggles-row {
@@ -806,7 +871,7 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.2s var(--ios-spring);
+      transition: all 0.22s var(--ios-spring);
       user-select: none;
     }
 
@@ -874,7 +939,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.36),
         0 8px 20px rgba(37, 99, 235, 0.42);
-      transition: transform 0.2s var(--ios-spring);
+      transition: transform 0.22s var(--ios-spring), box-shadow 0.22s ease;
     }
 
     .generate-main-btn:active {
@@ -904,7 +969,7 @@
       gap: 7px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s var(--ios-spring), border-color 0.2s ease, box-shadow 0.22s ease;
     }
 
     .gift-tile-card.tier-ton {
@@ -1077,7 +1142,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s var(--ios-spring);
+      transition: transform 0.2s var(--ios-spring);
     }
 
     .busy-pill:active {
@@ -1168,7 +1233,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.2s var(--ios-spring), color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.22s var(--ios-spring), color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .fav-heart-btn.liked {
@@ -1191,7 +1256,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s var(--ios-spring), background 0.18s ease;
+      transition: transform 0.2s var(--ios-spring), background 0.2s ease;
     }
 
     .copy-pill:active {
@@ -1278,7 +1343,7 @@
       font-weight: 800;
       cursor: pointer;
       margin-bottom: 10px;
-      transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
+      transition: transform 0.22s var(--ios-spring), border-color 0.2s ease;
     }
 
     .promo-btn:active {
@@ -1293,6 +1358,7 @@
 
     .promo-box.open {
       display: flex;
+      animation: fadeSlide 0.22s var(--smooth-ease);
     }
 
     .promo-apply-btn {
@@ -1334,7 +1400,7 @@
       color: var(--text-main);
       background: rgba(37, 99, 235, 0.22);
       border: 1px solid var(--glass-border);
-      transition: transform 0.2s var(--ios-spring);
+      transition: transform 0.22s var(--ios-spring);
     }
 
     .support-link-btn.primary {
@@ -1443,6 +1509,7 @@
     }
 
     .bottom-dock {
+      position: relative;
       pointer-events: auto;
       display: flex;
       align-items: center;
@@ -1456,9 +1523,29 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.24),
         0 14px 34px rgba(0, 0, 0, 0.35);
+      isolation: isolate;
+    }
+
+    .dock-slider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      width: 96px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.62), rgba(29, 78, 216, 0.8));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 6px 16px rgba(37, 99, 235, 0.38);
+      z-index: 0;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.38s var(--ios-spring), width 0.36s var(--ios-spring), opacity 0.24s ease;
     }
 
     .nav-pill-btn {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1473,15 +1560,12 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.24s var(--ios-spring);
+      transition: color 0.24s var(--smooth-ease), transform 0.2s var(--ios-spring);
     }
 
     .nav-pill-btn.active {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.55), rgba(29, 78, 216, 0.72));
+      background: transparent;
       color: #ffffff;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.3),
-        0 6px 16px rgba(37, 99, 235, 0.35);
     }
 
     .nav-pill-btn:active {
@@ -1513,7 +1597,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.3),
         0 6px 14px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s var(--ios-spring), background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s var(--ios-spring), background 0.2s ease, border-color 0.2s ease;
     }
 
     body.light-theme .hub-info-btn {
@@ -1546,7 +1630,7 @@
 
     .info-modal-backdrop.open {
       display: flex;
-      animation: fadeSlide 0.2s ease;
+      animation: fadeSlide 0.24s var(--ios-spring);
     }
 
     .info-modal-card {
@@ -1615,6 +1699,110 @@
       line-height: 1.5;
       margin-bottom: 12px;
       text-align: left;
+    }
+
+    /* Модалка баланса по нажатию на + возле монет */
+    .big-balance-hero {
+      padding: 18px 14px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.24), rgba(4, 9, 22, 0.75));
+      border: 1px solid var(--glass-border);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.light-theme .big-balance-hero {
+      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.18), rgba(226, 236, 250, 0.9));
+    }
+
+    .big-balance-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+    }
+
+    .big-balance-number-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .big-balance-number {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .earn-section-heading {
+      font-size: 13px;
+      font-weight: 900;
+      text-align: left;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .earn-action-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: var(--glass-recessed);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 8px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .earn-action-card:hover {
+      border-color: var(--blue-bright);
+    }
+
+    .earn-action-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .earn-action-sub {
+      font-size: 11px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    .earn-reward-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .earn-promo-panel {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(4, 9, 22, 0.45);
+      border: 1px solid var(--row-border);
+    }
+
+    .earn-promo-panel.open {
+      display: block;
+      animation: fadeSlide 0.22s var(--smooth-ease);
     }
 
     .collection-instances-list {
@@ -1779,13 +1967,14 @@
       </div>
 
       <div class="header-right">
-        <button id="ncCoinBtn" type="button" class="nc-coin-badge" title="Баланс монет">
+        <button id="ncCoinBtn" type="button" class="nc-coin-badge" title="Баланс и получение монет">
           <svg class="coin-icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" fill="url(#titaniumCoinGrad)" stroke="#475569" stroke-width="1.5" />
             <circle cx="12" cy="12" r="6.8" stroke="#334155" stroke-width="1.2" stroke-dasharray="2 1.5" />
             <path d="M9.5 15.5V8.5L14.5 15.5V8.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span id="ncCoinBalance" class="titanium-text">1000</span>
+          <span id="ncPlusBtn" class="nc-plus-btn" aria-label="Пополнить монеты">+</span>
         </button>
         <button id="headerAvatarBtn" type="button" class="header-avatar-btn" title="Профиль">N</button>
       </div>
@@ -2079,6 +2268,56 @@
     </section>
   </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО БАЛАНСА И ПОЛУЧЕНИЯ МОНЕТ (ПО НАЖАТИЮ НА +) -->
+  <div id="coinModalBackdrop" class="info-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="coinModalTitle">
+    <div class="info-modal-card">
+      <div class="info-modal-head">
+        <div id="coinModalTitle" class="info-modal-title">Баланс монет</div>
+        <button id="coinModalClose" type="button" class="info-modal-close" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="big-balance-hero">
+        <div class="big-balance-label">Текущий баланс</div>
+        <div class="big-balance-number-row">
+          <svg class="coin-icon-svg" style="width:28px;height:28px;" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="url(#titaniumCoinGrad)" stroke="#475569" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="6.8" stroke="#334155" stroke-width="1.2" stroke-dasharray="2 1.5" />
+            <path d="M9.5 15.5V8.5L14.5 15.5V8.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="modalBigCoinBalance" class="big-balance-number titanium-text">1000</span>
+        </div>
+      </div>
+
+      <div class="earn-section-heading">Получить больше монет</div>
+
+      <button id="modalSubChannelBtn" type="button" class="earn-action-card">
+        <div>
+          <div class="earn-action-title">Подписаться на канал NicUp</div>
+          <div id="modalSubChannelSub" class="earn-action-sub">Перейти в Telegram-канал и забрать награду</div>
+        </div>
+        <span id="modalSubRewardBadge" class="earn-reward-badge">+250</span>
+      </button>
+
+      <button id="modalOpenPromoBtn" type="button" class="earn-action-card">
+        <div>
+          <div class="earn-action-title">Промокод</div>
+          <div class="earn-action-sub">Активировать бонусный код (например, freecoin)</div>
+        </div>
+        <span class="earn-reward-badge">Код</span>
+      </button>
+
+      <div id="modalPromoPanel" class="earn-promo-panel">
+        <div class="promo-box open" style="margin-bottom:6px;">
+          <input id="modalPromoInput" class="glass-input" type="text" placeholder="Введите промокод..." autocomplete="off" />
+          <button id="modalApplyPromoBtn" type="button" class="promo-apply-btn">Ок</button>
+        </div>
+      </div>
+
+      <div id="modalEarnStatus" class="promo-status" style="margin-bottom:10px;"></div>
+      <button id="coinModalOk" type="button" class="info-modal-ok">Закрыть</button>
+    </div>
+  </div>
+
   <!-- МОДАЛЬНОЕ ОКНО ИНСТРУКЦИИ РАЗДЕЛОВ -->
   <div id="infoModalBackdrop" class="info-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="info-modal-card">
@@ -2113,6 +2352,7 @@
 
   <div class="bottom-dock-wrap">
     <nav class="bottom-dock" aria-label="Навигация">
+      <div id="dockSlider" class="dock-slider" aria-hidden="true"></div>
       <button type="button" class="nav-pill-btn active" data-page="pageHome">Главное меню</button>
       <button type="button" class="nav-pill-btn" data-page="pageProfile">Профиль</button>
       <button type="button" class="nav-pill-btn" data-page="pageSettings">Настройки</button>
@@ -2240,6 +2480,20 @@
         currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "ru";
       } catch (e) {}
 
+      function updateDockSlider() {
+        const dock = document.querySelector(".bottom-dock");
+        const slider = document.getElementById("dockSlider");
+        if (!dock || !slider) return;
+        const activeBtn = dock.querySelector(".nav-pill-btn.active");
+        if (!activeBtn) {
+          slider.style.opacity = "0";
+          return;
+        }
+        slider.style.opacity = "1";
+        slider.style.width = activeBtn.offsetWidth + "px";
+        slider.style.transform = "translate3d(" + (activeBtn.offsetLeft - 5) + "px, 0, 0)";
+      }
+
       function applyLanguage(lang) {
         currentLang = I18N[lang] ? lang : "ru";
         const d = I18N[currentLang];
@@ -2280,6 +2534,8 @@
         try {
           localStorage.setItem(LANG_STORAGE_KEY, currentLang);
         } catch (e) {}
+
+        requestAnimationFrame(updateDockSlider);
       }
 
       document.querySelectorAll("[data-lang]").forEach(function (btn) {
@@ -2329,7 +2585,11 @@
 
       function openPage(targetPageId) {
         pageScreens.forEach(function (sec) {
-          sec.classList.toggle("active", sec.id === targetPageId);
+          sec.classList.remove("active");
+          if (sec.id === targetPageId) {
+            void sec.offsetWidth;
+            sec.classList.add("active");
+          }
         });
 
         const isHome = targetPageId === "pageHome";
@@ -2346,6 +2606,8 @@
           }
         });
 
+        updateDockSlider();
+
         if (targetPageId === "pageGifts") {
           renderGiftsMarket();
           syncGiftsFromExternalFeed(false);
@@ -2357,6 +2619,9 @@
 
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+
+      window.addEventListener("resize", updateDockSlider);
+      setTimeout(updateDockSlider, 60);
 
       document.querySelectorAll("[data-open-page]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -2388,6 +2653,8 @@
 
       const COIN_STORAGE_KEY = "nicup_coins_balance_v1";
       const USED_PROMOS_KEY = "nicup_used_promos_v1";
+      const SUB_REWARD_CLAIMED_KEY = "nicup_sub_channel_reward_v1";
+      const SUB_CHANNEL_REWARD = 250;
       const COST_RANDOM = 29;
       const COST_UNIQUE = 59;
 
@@ -2413,21 +2680,98 @@
         usedPromos = [];
       }
 
+      let subRewardClaimed = false;
+      try {
+        subRewardClaimed = localStorage.getItem(SUB_REWARD_CLAIMED_KEY) === "1";
+      } catch (e) {}
+
+      function syncSubRewardUi() {
+        const badge = document.getElementById("modalSubRewardBadge");
+        const subText = document.getElementById("modalSubChannelSub");
+        if (badge) {
+          badge.textContent = subRewardClaimed ? "Получено" : "+" + SUB_CHANNEL_REWARD;
+        }
+        if (subText) {
+          subText.textContent = subRewardClaimed
+            ? "Награда за подписку уже получена"
+            : "Перейти в Telegram-канал и забрать награду";
+        }
+      }
+
       function updateCoinDisplay() {
         try {
           localStorage.setItem(COIN_STORAGE_KEY, String(coinsBalance));
         } catch (e) {}
         const badgeVal = document.getElementById("ncCoinBalance");
         const profileCoinVal = document.getElementById("profileCoinVal");
+        const modalBigVal = document.getElementById("modalBigCoinBalance");
         if (badgeVal) badgeVal.textContent = String(coinsBalance);
         if (profileCoinVal) profileCoinVal.textContent = String(coinsBalance);
+        if (modalBigVal) modalBigVal.textContent = String(coinsBalance);
+        syncSubRewardUi();
       }
 
       updateCoinDisplay();
 
+      const coinModalBackdrop = document.getElementById("coinModalBackdrop");
+      const coinModalClose = document.getElementById("coinModalClose");
+      const coinModalOk = document.getElementById("coinModalOk");
+      const modalSubChannelBtn = document.getElementById("modalSubChannelBtn");
+      const modalOpenPromoBtn = document.getElementById("modalOpenPromoBtn");
+      const modalPromoPanel = document.getElementById("modalPromoPanel");
+      const modalPromoInput = document.getElementById("modalPromoInput");
+      const modalApplyPromoBtn = document.getElementById("modalApplyPromoBtn");
+      const modalEarnStatus = document.getElementById("modalEarnStatus");
+
+      function openCoinModal() {
+        updateCoinDisplay();
+        if (modalEarnStatus) modalEarnStatus.textContent = "";
+        if (coinModalBackdrop) coinModalBackdrop.classList.add("open");
+      }
+
+      function closeCoinModal() {
+        if (coinModalBackdrop) coinModalBackdrop.classList.remove("open");
+      }
+
       document.getElementById("ncCoinBtn").addEventListener("click", function () {
-        openPage("pageProfile");
+        openCoinModal();
       });
+
+      if (coinModalClose) coinModalClose.addEventListener("click", closeCoinModal);
+      if (coinModalOk) coinModalOk.addEventListener("click", closeCoinModal);
+      if (coinModalBackdrop) {
+        coinModalBackdrop.addEventListener("click", function (e) {
+          if (e.target === coinModalBackdrop) closeCoinModal();
+        });
+      }
+
+      if (modalSubChannelBtn) {
+        modalSubChannelBtn.addEventListener("click", function () {
+          openGiftInTelegram(CHANNEL_URL);
+          if (!subRewardClaimed) {
+            subRewardClaimed = true;
+            try {
+              localStorage.setItem(SUB_REWARD_CLAIMED_KEY, "1");
+            } catch (e) {}
+            coinsBalance += SUB_CHANNEL_REWARD;
+            updateCoinDisplay();
+            if (modalEarnStatus) {
+              modalEarnStatus.textContent = "Канал открыт! Начислено +" + SUB_CHANNEL_REWARD + " монет";
+            }
+          } else if (modalEarnStatus) {
+            modalEarnStatus.textContent = "Канал открыт! Награда за подписку уже была начислена";
+          }
+        });
+      }
+
+      if (modalOpenPromoBtn && modalPromoPanel) {
+        modalOpenPromoBtn.addEventListener("click", function () {
+          modalPromoPanel.classList.toggle("open");
+          if (modalPromoPanel.classList.contains("open") && modalPromoInput) {
+            setTimeout(function () { modalPromoInput.focus(); }, 50);
+          }
+        });
+      }
 
       const openPromoBtn = document.getElementById("openPromoBtn");
       const promoBox = document.getElementById("promoBox");
@@ -2442,16 +2786,22 @@
         }
       });
 
-      function activatePromoCode() {
-        const code = (promoInput.value || "").trim().toLowerCase();
+      function applyPromoValue(rawCode, statusTargets) {
+        const code = (rawCode || "").trim().toLowerCase();
+        const setMsg = function (txt) {
+          statusTargets.forEach(function (el) {
+            if (el) el.textContent = txt;
+          });
+        };
+
         if (!code) {
-          promoStatus.textContent = "Введите промокод";
-          return;
+          setMsg("Введите промокод");
+          return false;
         }
         if (code === "freecoin") {
           if (usedPromos.indexOf("freecoin") !== -1) {
-            promoStatus.textContent = "Промокод freecoin уже был активирован";
-            return;
+            setMsg("Промокод freecoin уже был активирован");
+            return false;
           }
           usedPromos.push("freecoin");
           try {
@@ -2459,10 +2809,17 @@
           } catch (e) {}
           coinsBalance += 1000;
           updateCoinDisplay();
-          promoInput.value = "";
-          promoStatus.textContent = "Промокод применён! Начислено +1000 монет";
+          setMsg("Промокод применён! Начислено +1000 монет");
+          return true;
         } else {
-          promoStatus.textContent = "Неверный промокод";
+          setMsg("Неверный промокод");
+          return false;
+        }
+      }
+
+      function activatePromoCode() {
+        if (applyPromoValue(promoInput.value, [promoStatus])) {
+          promoInput.value = "";
         }
       }
 
@@ -2473,6 +2830,21 @@
           activatePromoCode();
         }
       });
+
+      if (modalApplyPromoBtn && modalPromoInput) {
+        const runModalPromo = function () {
+          if (applyPromoValue(modalPromoInput.value, [modalEarnStatus, promoStatus])) {
+            modalPromoInput.value = "";
+          }
+        };
+        modalApplyPromoBtn.addEventListener("click", runModalPromo);
+        modalPromoInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            runModalPromo();
+          }
+        });
+      }
 
       function setAvatarContent(el, photoUrl, initial) {
         el.innerHTML = "";
