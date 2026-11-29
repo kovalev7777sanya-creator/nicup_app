@@ -694,7 +694,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .glass-input,
@@ -815,6 +815,106 @@
       transform: scale(0.97);
     }
 
+    /* Сетка подарков в стиле скриншота (3 колонки, тёмная карточка, плашка цены снизу) */
+    .gifts-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .gift-tile-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 14px 8px 11px;
+      background: linear-gradient(170deg, rgba(24, 39, 68, 0.86) 0%, rgba(13, 22, 41, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 8px 18px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s var(--ios-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.light-theme .gift-tile-card {
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 236, 250, 0.95) 100%);
+      border-color: rgba(59, 130, 246, 0.22);
+    }
+
+    .gift-tile-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.26);
+    }
+
+    .gift-tile-card:active {
+      transform: scale(0.96);
+    }
+
+    .gift-tile-card.matched-alert {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 8px 18px rgba(22, 163, 74, 0.22);
+    }
+
+    .gift-corner-ribbon {
+      position: absolute;
+      top: 7px;
+      right: -22px;
+      transform: rotate(38deg);
+      background: rgba(56, 189, 248, 0.24);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 24px;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .gift-tile-art {
+      font-size: 42px;
+      line-height: 1.08;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42));
+      margin-top: 2px;
+    }
+
+    .gift-tile-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sec);
+      text-align: center;
+      line-height: 1.15;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gift-price-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 15, 29, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      font-size: 11px;
+      font-weight: 900;
+      color: #facc15;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .gift-price-pill.ton-pill {
+      color: #7dd3fc;
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+
     .coin-price-tag {
       padding: 5px 11px;
       border-radius: 999px;
@@ -835,42 +935,10 @@
       background: var(--glass-recessed);
       border: 1px solid var(--row-border);
       margin-bottom: 8px;
-      cursor: pointer;
-      transition: transform 0.18s var(--ios-spring), border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .market-item:hover {
-      border-color: rgba(56, 189, 248, 0.55);
-      transform: translateY(-1px);
-    }
-
-    .market-item:active {
-      transform: scale(0.98);
     }
 
     .market-item:last-child {
       margin-bottom: 0;
-    }
-
-    .market-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .gift-thumb-emoji {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-      background: rgba(37, 99, 235, 0.2);
-      border: 1px solid rgba(96, 165, 250, 0.28);
     }
 
     .market-title {
@@ -884,20 +952,6 @@
       color: var(--text-sec);
       margin-top: 2px;
       line-height: 1.3;
-    }
-
-    .market-right-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .open-gift-link-hint {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--blue-bright);
     }
 
     .toast-line {
@@ -1483,7 +1537,7 @@
     }
 
     .gift-modal-hero {
-      font-size: 52px;
+      font-size: 56px;
       line-height: 1.1;
       margin: 4px 0 10px;
     }
@@ -1492,12 +1546,18 @@
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(37, 99, 235, 0.22);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: var(--blue-bright);
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #facc15;
       font-size: 13px;
       font-weight: 900;
       margin-bottom: 10px;
+    }
+
+    .gift-modal-price-pill.ton-pill {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.4);
+      color: #7dd3fc;
     }
 
     .info-modal-ok {
@@ -1694,18 +1754,18 @@
             <img src="./assets/2.PNG" alt="" class="section-mini-logo" onerror="this.style.display='none';" />
             <span>Магазин подарков</span>
           </span>
-          <span style="font-size:11px;color:var(--blue-bright);">★ Монеты / TON</span>
+          <span style="font-size:11px;color:var(--blue-bright);">★ / TON</span>
         </div>
 
         <div class="inputs-stack">
-          <input id="giftSearchInput" class="glass-input" type="text" placeholder="Поиск подарка (напр: Pepe, Cap, TON, торт)..." />
+          <input id="giftSearchInput" class="glass-input" type="text" placeholder="Поиск подарка (Сердце, Мишка, Торт, Кольцо, TON)..." />
         </div>
 
         <div class="market-filters-grid">
           <select id="giftCurrencySelect" class="glass-select" aria-label="Валюта подарка">
             <option value="all">Все: ★ и TON</option>
-            <option value="stars">Только за ★ (монеты)</option>
-            <option value="ton">Только за TON</option>
+            <option value="stars">За ★ (звёзды)</option>
+            <option value="ton">За TON / маркет</option>
           </select>
 
           <select id="giftSortSelect" class="glass-select" aria-label="Сортировка по цене">
@@ -1714,15 +1774,15 @@
           </select>
         </div>
 
-        <div id="giftsMarketStatus" class="toast-line" style="margin-bottom:0;">Нажми на подарок, чтобы открыть переход в магазин Telegram</div>
+        <div id="giftsMarketStatus" class="toast-line" style="margin-bottom:0;">Нажми на подарок и выбери «Перейти в магазин»</div>
       </section>
 
       <section class="glass-card gen-card">
         <div class="section-title">
-          <span>Каталог подарков</span>
+          <span>Подарки в продаже</span>
           <span id="giftsCountBadge" style="font-size:11px;color:var(--text-sec);">0 шт.</span>
         </div>
-        <div id="giftsCatalogList"></div>
+        <div id="giftsCatalogList" class="gifts-visual-grid"></div>
       </section>
 
       <section class="glass-card gen-card">
@@ -1731,13 +1791,13 @@
           <span style="font-size:11px;color:var(--green);">Уведомления</span>
         </div>
         <div class="settings-desc">
-          Укажи максимальную цену в ★ (или эквивалент), чтобы подсветить подходящие подарки и при необходимости отправить сигнал в webhook бота.
+          Укажи максимальную цену в ★, чтобы подсветить подходящие подарки в каталоге.
         </div>
         <div class="inputs-stack">
-          <input id="giftTargetPriceInput" class="glass-input" type="number" min="1" placeholder="Макс. цена в ★ (например: 150)" />
-          <input id="giftBotWebhookInput" class="glass-input" type="url" placeholder="Webhook / endpoint бота (необязательно)" />
+          <input id="giftTargetPriceInput" class="glass-input" type="number" min="1" placeholder="Макс. цена в ★ (например: 100)" />
+          <input id="giftBotWebhookInput" class="glass-input" type="url" placeholder="Webhook бота (необязательно)" />
         </div>
-        <button id="saveGiftAlertBtn" type="button" class="generate-main-btn">Сохранить цену и проверить подарки</button>
+        <button id="saveGiftAlertBtn" type="button" class="generate-main-btn">Сохранить цену и проверить</button>
         <div id="giftAlertStatus" class="toast-line" style="margin-top:10px;margin-bottom:0;"></div>
       </section>
     </section>
@@ -1867,7 +1927,7 @@
         <button id="giftModalClose" type="button" class="info-modal-close" aria-label="Закрыть">✕</button>
       </div>
       <div id="giftModalEmoji" class="gift-modal-hero">🎁</div>
-      <div id="giftModalPrice" class="gift-modal-price-pill">0 ★</div>
+      <div id="giftModalPrice" class="gift-modal-price-pill">★ 15</div>
       <div id="giftModalDesc" class="info-modal-body"></div>
       <button id="giftModalOpenShopBtn" type="button" class="info-modal-ok">Перейти в магазин</button>
     </div>
@@ -1885,7 +1945,7 @@
     (function () {
       const SUPPORT_URL = "https://t.me";
       const CHANNEL_URL = "https://t.me";
-      // При необходимости укажите ваш внешний JSON/API с актуальным каталогом подарков:
+      // При необходимости подключите свой JSON/API с актуальными подарками и ссылками:
       const GIFTS_FEED_URL = "";
 
       const supportLinkEl = document.getElementById("supportLinkBtn");
@@ -1899,15 +1959,26 @@
         tg.expand();
       }
 
-      function openTelegramTarget(url) {
-        if (!url) return;
-        if (tg && typeof tg.openTelegramLink === "function" && (url.indexOf("https://t.me/") === 0 || url.indexOf("tg://") === 0)) {
-          tg.openTelegramLink(url);
-        } else if (tg && typeof tg.openLink === "function") {
-          tg.openLink(url);
-        } else {
-          window.open(url, "_blank", "noopener,noreferrer");
+      // Безопасное открытие ссылки в Telegram без битых @username-ссылок
+      function openGiftInTelegram(gift) {
+        if (!gift) return;
+        const customUrl = (gift.tgUrl || "").trim();
+        const fallbackUrl = gift.currency === "ton" ? "https://fragment.com/gifts" : "tg://premium_gifts";
+        const targetUrl = customUrl || fallbackUrl;
+
+        if (tg && targetUrl.indexOf("tg://") === 0 && typeof tg.openLink === "function") {
+          tg.openLink(targetUrl);
+          return;
         }
+        if (tg && targetUrl.indexOf("https://t.me/") === 0 && typeof tg.openTelegramLink === "function") {
+          tg.openTelegramLink(targetUrl);
+          return;
+        }
+        if (tg && typeof tg.openLink === "function") {
+          tg.openLink(targetUrl);
+          return;
+        }
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
       }
 
       const splashScreen = document.getElementById("splashScreen");
@@ -2852,19 +2923,21 @@
         runGenerationOnClick();
       });
 
-      // МАГАЗИН ПОДАРКОВ: каталог, фильтр, сортировка от дешёвых к дорогим и переход в магазин Telegram
+      // МАГАЗИН ПОДАРКОВ: каталог подарков за ★ и TON, фильтр, сортировка от низкого к дорогому и переход в магазин Telegram
       const TON_TO_STARS_RATE = 180;
       let giftsCatalog = [
-        { id: "heart", name: "Сердце", emoji: "❤️", price: 15, currency: "stars", description: "Подарок за звёзды / монеты в Telegram.", tgUrl: "https://t.me/gifts" },
-        { id: "bear", name: "Мишка", emoji: "🧸", price: 15, currency: "stars", description: "Мягкий подарок за звёзды / монеты.", tgUrl: "https://t.me/gifts" },
-        { id: "gift-box", name: "Коробка", emoji: "🎁", price: 25, currency: "stars", description: "Классический подарочный бокс в Telegram.", tgUrl: "https://t.me/gifts" },
-        { id: "rose", name: "Роза", emoji: "🌹", price: 50, currency: "stars", description: "Подарок за звёзды / монеты.", tgUrl: "https://t.me/gifts" },
-        { id: "loot-bag", name: "Loot Bag", emoji: "🎒", price: 65, currency: "stars", description: "Популярный подарок из каталога Telegram.", tgUrl: "https://t.me/gifts" },
-        { id: "plush-pepe", name: "Plush Pepe", emoji: "🐸", price: 95, currency: "stars", description: "Редкий подарок в каталоге.", tgUrl: "https://t.me/gifts" },
-        { id: "durov-cap", name: "Durov Cap", emoji: "🧢", price: 180, currency: "stars", description: "Кепка в каталоге подарков Telegram.", tgUrl: "https://t.me/gifts" },
-        { id: "astral-shard", name: "Astral Shard", emoji: "🔮", price: 320, currency: "stars", description: "Крупный подарок за звёзды / монеты.", tgUrl: "https://t.me/gifts" },
-        { id: "ton-crystal", name: "Кристалл TON", emoji: "💠", price: 1.5, currency: "ton", description: "Коллекционный подарок за TON.", tgUrl: "https://t.me/gifts" },
-        { id: "ton-crown", name: "Корона TON", emoji: "👑", price: 6.5, currency: "ton", description: "Премиальный подарок за TON.", tgUrl: "https://t.me/gifts" }
+        { id: "heart", name: "Сердце", emoji: "❤️", price: 15, currency: "stars", description: "Подарок за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "bear", name: "Мишка", emoji: "🧸", price: 15, currency: "stars", description: "Мягкий мишка за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "gift-box", name: "Подарок", emoji: "🎁", price: 25, currency: "stars", description: "Праздничная коробка за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "rose", name: "Роза", emoji: "🌹", price: 25, currency: "stars", description: "Красная роза за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "cake", name: "Торт", emoji: "🎂", price: 50, currency: "stars", description: "Праздничный торт за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "flowers", name: "Букет", emoji: "💐", price: 50, currency: "stars", description: "Букет цветов за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "rocket", name: "Ракета", emoji: "🚀", price: 50, currency: "stars", description: "Ракета за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "cup", name: "Кубок", emoji: "🏆", price: 100, currency: "stars", description: "Золотой кубок за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "ring", name: "Кольцо", emoji: "💍", price: 100, currency: "stars", description: "Кольцо с камнем за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "diamond", name: "Алмаз", emoji: "💎", price: 100, currency: "stars", description: "Алмаз за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "champagne", name: "Шампанское", emoji: "🍾", price: 50, currency: "stars", description: "Бутылка шампанского за звёзды в Telegram.", tgUrl: "tg://premium_gifts" },
+        { id: "torch", name: "Факел", emoji: "🗽", price: 3.5, currency: "ton", badge: "маркет", description: "Коллекционный подарок за TON.", tgUrl: "https://fragment.com/gifts" }
       ];
 
       let activeTargetPrice = null;
@@ -2893,7 +2966,7 @@
       function formatGiftPrice(gift) {
         return gift.currency === "ton"
           ? gift.price + " TON"
-          : gift.price + " ★";
+          : "★ " + gift.price;
       }
 
       function openGiftModal(gift) {
@@ -2901,8 +2974,11 @@
         selectedGiftItem = gift;
         if (giftModalTitle) giftModalTitle.textContent = gift.name;
         if (giftModalEmoji) giftModalEmoji.textContent = gift.emoji || "🎁";
-        if (giftModalPrice) giftModalPrice.textContent = formatGiftPrice(gift);
-        if (giftModalDesc) giftModalDesc.textContent = gift.description || "Открыть подарок в магазине Telegram.";
+        if (giftModalPrice) {
+          giftModalPrice.textContent = formatGiftPrice(gift);
+          giftModalPrice.classList.toggle("ton-pill", gift.currency === "ton");
+        }
+        if (giftModalDesc) giftModalDesc.textContent = gift.description || "Перейти в магазин подарков Telegram.";
         giftModalBackdrop.classList.add("open");
       }
 
@@ -2920,12 +2996,12 @@
       if (giftModalOpenShopBtn) {
         giftModalOpenShopBtn.addEventListener("click", function () {
           if (!selectedGiftItem) return;
-          const targetUrl = selectedGiftItem.tgUrl || "https://t.me/gifts";
+          const giftRef = selectedGiftItem;
           if (giftsMarketStatus) {
-            giftsMarketStatus.textContent = "Открываем магазин Telegram: " + selectedGiftItem.name;
+            giftsMarketStatus.textContent = "Открываем магазин для подарка: " + giftRef.name;
           }
-          openTelegramTarget(targetUrl);
           closeGiftModal();
+          openGiftInTelegram(giftRef);
         });
       }
 
@@ -2956,7 +3032,7 @@
         if (giftsCountBadge) giftsCountBadge.textContent = list.length + " шт.";
 
         if (!list.length) {
-          giftsCatalogList.innerHTML = '<div class="empty-state">Подарки по выбранному фильтру не найдены.</div>';
+          giftsCatalogList.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Подарки по выбранному фильтру не найдены.</div>';
           return;
         }
 
@@ -2965,55 +3041,33 @@
           const starsEq = getGiftStarsEquivalent(g);
           const matched = typeof activeTargetPrice === "number" && activeTargetPrice > 0 && starsEq <= activeTargetPrice;
 
-          const card = document.createElement("div");
-          card.className = "market-item";
-          if (matched) {
-            card.style.borderColor = "var(--green)";
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "gift-tile-card" + (matched ? " matched-alert" : "");
+
+          if (g.badge) {
+            const ribbon = document.createElement("span");
+            ribbon.className = "gift-corner-ribbon";
+            ribbon.textContent = g.badge;
+            card.appendChild(ribbon);
           }
 
-          const left = document.createElement("div");
-          left.className = "market-item-left";
+          const artEl = document.createElement("div");
+          artEl.className = "gift-tile-art";
+          artEl.textContent = g.emoji || "🎁";
 
-          const emojiBox = document.createElement("span");
-          emojiBox.className = "gift-thumb-emoji";
-          emojiBox.textContent = g.emoji || "🎁";
+          const nameEl = document.createElement("div");
+          nameEl.className = "gift-tile-name";
+          nameEl.textContent = g.name;
 
-          const textWrap = document.createElement("div");
-          const titleEl = document.createElement("div");
-          titleEl.className = "market-title";
-          titleEl.textContent = g.name;
+          const priceEl = document.createElement("span");
+          priceEl.className = "gift-price-pill" + (g.currency === "ton" ? " ton-pill" : "");
+          priceEl.textContent = formatGiftPrice(g);
 
-          const subEl = document.createElement("div");
-          subEl.className = "market-sub";
-          if (matched) {
-            subEl.textContent = "Подходит под цену ≤ " + activeTargetPrice + " ★";
-          } else if (g.currency === "ton") {
-            subEl.textContent = "За TON · ~" + Math.round(starsEq) + " ★";
-          } else {
-            subEl.textContent = "За звёзды / монеты Telegram";
-          }
+          card.appendChild(artEl);
+          card.appendChild(nameEl);
+          card.appendChild(priceEl);
 
-          textWrap.appendChild(titleEl);
-          textWrap.appendChild(subEl);
-          left.appendChild(emojiBox);
-          left.appendChild(textWrap);
-
-          const right = document.createElement("div");
-          right.className = "market-right-col";
-
-          const priceTag = document.createElement("span");
-          priceTag.className = "coin-price-tag titanium-text";
-          priceTag.textContent = formatGiftPrice(g);
-
-          const openHint = document.createElement("span");
-          openHint.className = "open-gift-link-hint";
-          openHint.textContent = "В магазин →";
-
-          right.appendChild(priceTag);
-          right.appendChild(openHint);
-
-          card.appendChild(left);
-          card.appendChild(right);
           card.addEventListener("click", function () {
             openGiftModal(g);
           });
@@ -3038,19 +3092,24 @@
           if (items.length) {
             giftsCatalog = items.map(function (it, i) {
               const curr = String(it.currency || "stars").toLowerCase() === "ton" ? "ton" : "stars";
+              const rawUrl = String(it.tgUrl || it.url || "").trim();
+              const safeUrl = rawUrl && rawUrl.toLowerCase() !== "https://t.me/gifts"
+                ? rawUrl
+                : (curr === "ton" ? "https://fragment.com/gifts" : "tg://premium_gifts");
               return {
                 id: it.id || ("gift_" + i),
                 name: it.name || it.title || "Подарок",
                 emoji: it.emoji || "🎁",
                 price: Number(it.price) || 0,
                 currency: curr,
+                badge: it.badge || "",
                 description: it.description || it.desc || "Открыть в магазине Telegram.",
-                tgUrl: it.tgUrl || it.url || "https://t.me/gifts"
+                tgUrl: safeUrl
               };
             });
             renderGiftsMarket();
             if (giftsMarketStatus) {
-              giftsMarketStatus.textContent = "Каталог подарков синхронизирован (" + giftsCatalog.length + " шт.)";
+              giftsMarketStatus.textContent = "Каталог обновлён (" + giftsCatalog.length + " подарков)";
             }
           }
         } catch (_) {}
@@ -3074,11 +3133,11 @@
         const found = giftsCatalog.filter(function (g) { return getGiftStarsEquivalent(g) <= targetPrice; });
 
         if (!found.length) {
-          statusEl.textContent = "Алерт сохранён: ждём подарок до " + targetPrice + " ★";
+          statusEl.textContent = "Алерт сохранён: ждём подарок до ★ " + targetPrice;
           return;
         }
 
-        const msgText = "Найдены подарки ≤ " + targetPrice + " ★: " +
+        const msgText = "Подходят подарки ≤ ★ " + targetPrice + ": " +
           found.map(function (x) { return x.name + " (" + formatGiftPrice(x) + ")"; }).join(", ");
 
         statusEl.textContent = msgText;
@@ -3261,22 +3320,22 @@
         "1": {
           title: "1 · ГЕНЕРАТОР",
           lead: "Генератор @username: Быстрый подбор свободных и редких username под твои параметры.",
-          body: "Создавай уникальные или случайные юзернеймы длиной от 5 до 15 символов с учётом ключевых слов, цифр, нижнего подчёркивания и стоп-листа нежелательных букв или сочетаний. Режим «Уникальные» собирает читаемые и благозвучные варианты, а «Случайные» — быстрые комбинации по более низкой цене. Сгенерированные ники появляются по очереди, их можно сразу скопировать (с @ или без), отправить в «Избранное», пометить как занятые, чтобы больше не тратить на них попытки, или проверить через профиль Telegram."
+          body: "Создавай уникальные или случайные юзернеймы длиной от 5 до 15 символов с учётом ключевых слов, цифр, нижнего подчёркивания и стоп-листа нежелательных букв или сочетаний. Режим «Уникальные» собирает читаемые и благозвучные варианты, а «Случайные» — быстрые комбинации по более низкой цене."
         },
         "2": {
           title: "2 · МАГАЗИН",
           lead: "Каталог подарков за ★ и TON с сортировкой по цене и быстрым переходом в Telegram.",
-          body: "Подбирай подарки за звёзды/монеты и TON, фильтруй их по валюте и названию, сортируй от самых дешёвых к дорогим и нажимай на нужный подарок, чтобы перейти в магазин Telegram через кнопку «Перейти в магазин»."
+          body: "Подбирай подарки за звёзды и TON, фильтруй их по валюте и названию, сортируй от самого низкого к самому дорогому и нажимай на нужный подарок, чтобы открыть кнопку «Перейти в магазин»."
         },
         "3": {
           title: "3 · P2P",
           lead: "Выгодные курсы и быстрые обмены без лишних шагов через @walt (без авторизации)",
-          body: "Сравнивай актуальные предложения по обмену GRAM, USDT, BTC и других популярных активов с наглядными лимитами, пометками о выгоде и понятными условиями сделок. Раздел помогает быстро сориентироваться по текущим курсам и подобрать подходящий вариант под нужную сумму."
+          body: "Сравнивай актуальные предложения по обмену GRAM, USDT, BTC и других популярных активов с наглядными лимитами, пометками о выгоде и понятными условиями сделок."
         },
         "4": {
           title: "4 · FRAGMENT",
           lead: "Маркет коллекционных юзернеймов и аукционов.",
-          body: "Просматривай лоты с юзернеймами, доступными для покупки по фиксированной цене или через аукцион на площадке Fragment. Удобно для оценки редких имён, отслеживания цен и поиска запоминающегося юзернейма для канала, проекта или личного бренда."
+          body: "Просматривай лоты с юзернеймами, доступными для покупки по фиксированной цене или через аукцион на площадке Fragment."
         }
       };
 
