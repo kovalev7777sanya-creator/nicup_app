@@ -234,7 +234,6 @@
       gap: 8px;
     }
 
-    /* Капсула счётчика монет с титановым градиентом */
     .nc-coin-badge {
       display: inline-flex;
       align-items: center;
@@ -342,25 +341,26 @@
         0 14px 32px rgba(0, 0, 0, 0.22);
     }
 
+    /* Сетка квадратных карточек разделов с 3D-логотипами */
     .hub-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     .square-hub-btn {
       aspect-ratio: 1 / 1;
       width: 100%;
-      padding: 14px;
-      border-radius: 24px;
-      background: var(--glass-surface);
+      padding: 12px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(20, 36, 72, 0.72) 0%, rgba(8, 15, 34, 0.86) 100%);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid var(--glass-border);
       box-shadow:
         inset 0 1px 0 var(--glass-highlight),
-        0 12px 26px rgba(0, 0, 0, 0.22);
+        0 14px 28px rgba(0, 0, 0, 0.28);
       color: var(--text-main);
       display: flex;
       flex-direction: column;
@@ -368,43 +368,84 @@
       justify-content: space-between;
       text-align: left;
       cursor: pointer;
-      transition: transform 0.22s var(--ios-spring), border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.24s var(--ios-spring), border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+
+    body.light-theme .square-hub-btn {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(226, 236, 250, 0.88) 100%);
     }
 
     .square-hub-btn:hover {
-      border-color: rgba(56, 189, 248, 0.65);
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 16px 32px rgba(37, 99, 235, 0.28);
     }
 
     .square-hub-btn:active {
       transform: scale(0.96);
     }
 
-    .square-hub-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      display: inline-flex;
+    .hub-logo-frame {
+      position: relative;
+      width: 100%;
+      height: 82px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      background: rgba(37, 99, 235, 0.24);
-      border: 1px solid rgba(96, 165, 250, 0.36);
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), rgba(6, 14, 34, 0.75));
+      border: 1px solid rgba(147, 197, 253, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 8px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .hub-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s var(--ios-spring);
+    }
+
+    .square-hub-btn:hover .hub-logo-img {
+      transform: scale(1.06);
+    }
+
+    .hub-logo-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: rgba(37, 99, 235, 0.28);
       color: var(--blue-bright);
+    }
+
+    .hub-text-block {
+      width: 100%;
+      padding-top: 8px;
     }
 
     .square-hub-title {
       font-size: 13px;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.22;
       color: var(--text-main);
     }
 
     .square-hub-sub {
       font-size: 11px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.25;
       color: var(--text-sec);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .page-screen {
@@ -421,10 +462,10 @@
       position: relative;
       text-decoration: none;
       color: var(--text-main);
-      padding: 24px 22px;
-      min-height: 164px;
+      padding: 22px 20px;
+      min-height: 152px;
       border-radius: 28px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: var(--ad-bg);
       backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
@@ -458,7 +499,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .ad-tag {
@@ -475,20 +516,20 @@
 
     .ad-title {
       position: relative;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       line-height: 1.2;
     }
 
     .ad-desc {
       position: relative;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-sec);
-      line-height: 1.42;
-      margin-bottom: 16px;
-      max-width: 90%;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      max-width: 92%;
     }
 
     .ad-cta {
@@ -536,6 +577,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .section-title-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-mini-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
 
     .gear-btn {
@@ -1272,33 +1328,49 @@
       </a>
 
       <section class="hub-grid" aria-label="Разделы приложения">
+        <!-- 1: Генератор -->
         <button id="hubGenBtn" type="button" class="square-hub-btn" data-open-page="pageGenerator">
-          <span class="square-hub-icon">@</span>
-          <div>
+          <div class="hub-logo-frame">
+            <img src="./1.PNG" alt="Генератор юзернеймов" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <span class="hub-logo-fallback" style="display:none;">@</span>
+          </div>
+          <div class="hub-text-block">
             <div id="hubGenTitle" class="square-hub-title">Генератор юзернеймов</div>
             <div id="hubGenSub" class="square-hub-sub">29 монет / 59 уникальные</div>
           </div>
         </button>
 
+        <!-- 2: Подарки -->
         <button id="hubGiftsBtn" type="button" class="square-hub-btn" data-open-page="pageGifts">
-          <span class="square-hub-icon">🎁</span>
-          <div>
+          <div class="hub-logo-frame">
+            <img src="./2.PNG" alt="Магазин подарков" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <span class="hub-logo-fallback" style="display:none;">🎁</span>
+          </div>
+          <div class="hub-text-block">
             <div id="hubGiftsTitle" class="square-hub-title">Магазин подарков</div>
             <div id="hubGiftsSub" class="square-hub-sub">Алерт по твоей цене</div>
           </div>
         </button>
 
+        <!-- 3: P2P -->
         <button id="hubP2pBtn" type="button" class="square-hub-btn" data-open-page="pageP2p">
-          <span class="square-hub-icon">⚡</span>
-          <div>
+          <div class="hub-logo-frame">
+            <img src="./3.PNG" alt="Дешёвые предложения P2P" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <span class="hub-logo-fallback" style="display:none;">⚡</span>
+          </div>
+          <div class="hub-text-block">
             <div id="hubP2pTitle" class="square-hub-title">Дешёвые предложения P2P</div>
             <div id="hubP2pSub" class="square-hub-sub">Выгодные сделки рядом</div>
           </div>
         </button>
 
+        <!-- 4: Фрагмент -->
         <button id="hubFragmentBtn" type="button" class="square-hub-btn" data-open-page="pageFragment">
-          <span class="square-hub-icon">◈</span>
-          <div>
+          <div class="hub-logo-frame">
+            <img src="./4.JPG" alt="Юз маркет Фрагмент" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <span class="hub-logo-fallback" style="display:none;">◈</span>
+          </div>
+          <div class="hub-text-block">
             <div id="hubFragmentTitle" class="square-hub-title">Юз маркет Фрагмент</div>
             <div id="hubFragmentSub" class="square-hub-sub">Лоты и аукционы</div>
           </div>
@@ -1310,7 +1382,10 @@
     <section id="pageGenerator" class="page-screen">
       <section class="glass-card gen-card">
         <div class="section-title">
-          <span id="genSectionTitle">Генератор юзернеймов</span>
+          <span class="section-title-left">
+            <img src="./1.PNG" alt="" class="section-mini-logo" onerror="this.style.display='none';" />
+            <span id="genSectionTitle">Генератор юзернеймов</span>
+          </span>
           <button id="gearToggleBtn" type="button" class="gear-btn" title="Скрыть/показать настройки генератора" aria-label="Настройки генератора">⚙</button>
         </div>
 
@@ -1342,7 +1417,6 @@
             <button id="toggleNoAt" type="button" class="pill-toggle">Копировать без @</button>
           </div>
 
-          <!-- Выбор режима без списания до нажатия «Сгенерировать» -->
           <div class="mode-switch-row">
             <button id="uniqueBtn" type="button" class="mode-pill-btn active">Уникальные (59)</button>
             <button id="randomBtn" type="button" class="mode-pill-btn">Случайные (29)</button>
@@ -1369,7 +1443,10 @@
     <section id="pageGifts" class="page-screen">
       <section class="glass-card gen-card">
         <div class="section-title">
-          <span>Магазин подарков</span>
+          <span class="section-title-left">
+            <img src="./2.PNG" alt="" class="section-mini-logo" onerror="this.style.display='none';" />
+            <span>Магазин подарков</span>
+          </span>
           <span style="font-size:11px;color:var(--blue-bright);">Авто-уведомление</span>
         </div>
         <div class="settings-desc">
@@ -1393,7 +1470,10 @@
     <section id="pageP2p" class="page-screen">
       <section class="glass-card gen-card">
         <div class="section-title">
-          <span>Дешёвые предложения P2P</span>
+          <span class="section-title-left">
+            <img src="./3.PNG" alt="" class="section-mini-logo" onerror="this.style.display='none';" />
+            <span>Дешёвые предложения P2P</span>
+          </span>
           <span style="font-size:11px;color:var(--green);">TON / USDT</span>
         </div>
         <div id="p2pOffersList"></div>
@@ -1404,7 +1484,10 @@
     <section id="pageFragment" class="page-screen">
       <section class="glass-card gen-card">
         <div class="section-title">
-          <span>Юз маркет Фрагмент</span>
+          <span class="section-title-left">
+            <img src="./4.JPG" alt="" class="section-mini-logo" onerror="this.style.display='none';" />
+            <span>Юз маркет Фрагмент</span>
+          </span>
           <span style="font-size:11px;color:var(--amber);">Fragment</span>
         </div>
         <div id="fragmentLotsList"></div>
@@ -2351,7 +2434,6 @@
         revealTimers = [];
       }
 
-      // Генерация и списание монет происходят ТОЛЬКО по нажатию «Сгенерировать»
       function runGenerationOnClick() {
         const cost = getModeCost(activeMode);
         if (coinsBalance < cost) {
@@ -2454,7 +2536,6 @@
         runGenerationOnClick();
       });
 
-      // Магазин подарков
       const GIFTS_CATALOG = [
         { name: "Plush Pepe", price: 95, currency: "★" },
         { name: "Durov Cap", price: 180, currency: "★" },
