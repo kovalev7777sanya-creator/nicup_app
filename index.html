@@ -1298,6 +1298,140 @@
     .nav-pill-btn:active {
       transform: scale(0.95);
     }
+
+    .hub-info-btn {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      z-index: 4;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      background: rgba(6, 14, 34, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s var(--ios-spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.light-theme .hub-info-btn {
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+    }
+
+    .hub-info-btn:hover {
+      border-color: var(--blue-bright);
+      background: rgba(37, 99, 235, 0.85);
+      transform: scale(1.08);
+    }
+
+    .hub-info-btn:active {
+      transform: scale(0.9);
+    }
+
+    .info-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(2, 6, 18, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .info-modal-backdrop.open {
+      display: flex;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .info-modal-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 20px 18px 18px;
+      border-radius: 26px;
+      background: var(--glass-surface);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 20px 44px rgba(0, 0, 0, 0.45);
+      color: var(--text-main);
+    }
+
+    .info-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .info-modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .info-modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-recessed);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .info-modal-lead {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-bright);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .info-modal-body {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sec);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .info-modal-ok {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1362,48 +1496,52 @@
       <section class="hub-grid" aria-label="Разделы приложения">
         <!-- 1: Генератор -->
         <button id="hubGenBtn" type="button" class="square-hub-btn" data-open-page="pageGenerator">
+          <span class="hub-info-btn" role="button" tabindex="0" data-info-id="1" title="Инструкция" aria-label="Инструкция: Генератор">i</span>
           <div class="hub-logo-frame">
-            <img src="./assets/1.PNG" alt="Генератор юзернеймов" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="./assets/1.PNG" alt="ГЕНЕРАТОР" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <span class="hub-logo-fallback" style="display:none;">@</span>
           </div>
           <div class="hub-text-block">
-            <div id="hubGenTitle" class="square-hub-title">Генератор юзернеймов</div>
+            <div id="hubGenTitle" class="square-hub-title">ГЕНЕРАТОР</div>
             <div id="hubGenSub" class="square-hub-sub">29 монет / 59 уникальные</div>
           </div>
         </button>
 
-        <!-- 2: Подарки -->
+        <!-- 2: Магазин -->
         <button id="hubGiftsBtn" type="button" class="square-hub-btn" data-open-page="pageGifts">
+          <span class="hub-info-btn" role="button" tabindex="0" data-info-id="2" title="Инструкция" aria-label="Инструкция: Магазин">i</span>
           <div class="hub-logo-frame">
-            <img src="./assets/2.PNG" alt="Магазин подарков" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="./assets/2.PNG" alt="МАГАЗИН" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <span class="hub-logo-fallback" style="display:none;">🎁</span>
           </div>
           <div class="hub-text-block">
-            <div id="hubGiftsTitle" class="square-hub-title">Магазин подарков</div>
+            <div id="hubGiftsTitle" class="square-hub-title">МАГАЗИН</div>
             <div id="hubGiftsSub" class="square-hub-sub">Алерт по твоей цене</div>
           </div>
         </button>
 
         <!-- 3: P2P -->
         <button id="hubP2pBtn" type="button" class="square-hub-btn" data-open-page="pageP2p">
+          <span class="hub-info-btn" role="button" tabindex="0" data-info-id="3" title="Инструкция" aria-label="Инструкция: P2P">i</span>
           <div class="hub-logo-frame">
-            <img src="./assets/3.PNG" alt="Дешёвые предложения P2P" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="./assets/3.PNG" alt="P2P" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <span class="hub-logo-fallback" style="display:none;">⚡</span>
           </div>
           <div class="hub-text-block">
-            <div id="hubP2pTitle" class="square-hub-title">Дешёвые предложения P2P</div>
+            <div id="hubP2pTitle" class="square-hub-title">P2P</div>
             <div id="hubP2pSub" class="square-hub-sub">Выгодные сделки рядом</div>
           </div>
         </button>
 
-        <!-- 4: Фрагмент -->
+        <!-- 4: Fragment -->
         <button id="hubFragmentBtn" type="button" class="square-hub-btn" data-open-page="pageFragment">
+          <span class="hub-info-btn" role="button" tabindex="0" data-info-id="4" title="Инструкция" aria-label="Инструкция: FRAGMENT">i</span>
           <div class="hub-logo-frame">
-            <img src="./assets/4.JPG" alt="Юз маркет Фрагмент" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="./assets/4.JPG" alt="FRAGMENT" class="hub-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <span class="hub-logo-fallback" style="display:none;">◈</span>
           </div>
           <div class="hub-text-block">
-            <div id="hubFragmentTitle" class="square-hub-title">Юз маркет Фрагмент</div>
+            <div id="hubFragmentTitle" class="square-hub-title">FRAGMENT</div>
             <div id="hubFragmentSub" class="square-hub-sub">Лоты и аукционы</div>
           </div>
         </button>
@@ -1602,6 +1740,18 @@
     </section>
   </div>
 
+  <div id="infoModalBackdrop" class="info-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal-card">
+      <div class="info-modal-head">
+        <div id="infoModalTitle" class="info-modal-title">Инструкция</div>
+        <button id="infoModalClose" type="button" class="info-modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="infoModalLead" class="info-modal-lead"></div>
+      <div id="infoModalBody" class="info-modal-body"></div>
+      <button id="infoModalOk" type="button" class="info-modal-ok">Понятно</button>
+    </div>
+  </div>
+
   <div class="bottom-dock-wrap">
     <nav class="bottom-dock" aria-label="Навигация">
       <button type="button" class="nav-pill-btn active" data-page="pageHome">Главное меню</button>
@@ -1634,13 +1784,13 @@
       const LANG_STORAGE_KEY = "nicup_lang_v1";
       const I18N = {
         ru: {
-          genTitle: "Генератор юзернеймов",
+          genTitle: "ГЕНЕРАТОР",
           genSub: "29 монет / 59 уникальные",
-          giftsTitle: "Магазин подарков",
+          giftsTitle: "МАГАЗИН",
           giftsSub: "Алерт по твоей цене",
-          p2pTitle: "Дешёвые предложения P2P",
+          p2pTitle: "P2P",
           p2pSub: "Выгодные сделки рядом",
-          fragTitle: "Юз маркет Фрагмент",
+          fragTitle: "FRAGMENT",
           fragSub: "Лоты и аукционы",
           lenLabel: "Длина ника",
           langSection: "Язык / Language",
@@ -2790,6 +2940,73 @@
         saveJsonArray(HIST_STORAGE_KEY, genHistory);
         renderHistoryList();
       });
+
+
+      const SERVICE_GUIDES = {
+        "1": {
+          title: "1 · ГЕНЕРАТОР",
+          lead: "Генератор @username: Быстрый подбор свободных и редких username под твои параметры.",
+          body: "Создавай уникальные или случайные юзернеймы длиной от 5 до 15 символов с учётом ключевых слов, цифр, нижнего подчёркивания и стоп-листа нежелательных букв или сочетаний. Режим «Уникальные» собирает читаемые и благозвучные варианты, а «Случайные» — быстрые комбинации по более низкой цене. Сгенерированные ники появляются по очереди, их можно сразу скопировать (с @ или без), отправить в «Избранное», пометить как занятые, чтобы больше не тратить на них попытки, или проверить через профиль Telegram."
+        },
+        "2": {
+          title: "2 · МАГАЗИН",
+          lead: "Каталог подарков и умный алерт по твоей цене.",
+          body: "Следи за актуальными подарками и задавай свою максимальную целевую цену, чтобы не пропустить выгодное предложение. Укажи желаемый лимит в монетах/звёздах и при необходимости получай оповещения через бота, когда подходящий подарок появится в каталоге или впишется в заданный порог."
+        },
+        "3": {
+          title: "3 · P2P",
+          lead: "Выгодные курсы и быстрые обмены без лишних шагов через @walt (без авторизации)",
+          body: "Сравнивай актуальные предложения по обмену GRAM, USDT, BTC и других популярных активов с наглядными лимитами, пометками о выгоде и понятными условиями сделок. Раздел помогает быстро сориентироваться по текущим курсам и подобрать подходящий вариант под нужную сумму."
+        },
+        "4": {
+          title: "4 · FRAGMENT",
+          lead: "Маркет коллекционных юзернеймов и аукционов.",
+          body: "Просматривай лоты с юзернеймами, доступными для покупки по фиксированной цене или через аукцион на площадке Fragment. Удобно для оценки редких имён, отслеживания цен и поиска запоминающегося юзернейма для канала, проекта или личного бренда."
+        }
+      };
+
+      const infoModalBackdrop = document.getElementById("infoModalBackdrop");
+      const infoModalTitle = document.getElementById("infoModalTitle");
+      const infoModalLead = document.getElementById("infoModalLead");
+      const infoModalBody = document.getElementById("infoModalBody");
+      const infoModalClose = document.getElementById("infoModalClose");
+      const infoModalOk = document.getElementById("infoModalOk");
+
+      function openServiceGuide(id) {
+        const g = SERVICE_GUIDES[String(id)];
+        if (!g || !infoModalBackdrop) return;
+        if (infoModalTitle) infoModalTitle.textContent = g.title;
+        if (infoModalLead) infoModalLead.textContent = g.lead;
+        if (infoModalBody) infoModalBody.textContent = g.body;
+        infoModalBackdrop.classList.add("open");
+      }
+
+      function closeServiceGuide() {
+        if (infoModalBackdrop) infoModalBackdrop.classList.remove("open");
+      }
+
+      document.querySelectorAll(".hub-info-btn").forEach(function (infoBtn) {
+        infoBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openServiceGuide(infoBtn.getAttribute("data-info-id"));
+        });
+        infoBtn.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            openServiceGuide(infoBtn.getAttribute("data-info-id"));
+          }
+        });
+      });
+
+      if (infoModalClose) infoModalClose.addEventListener("click", closeServiceGuide);
+      if (infoModalOk) infoModalOk.addEventListener("click", closeServiceGuide);
+      if (infoModalBackdrop) {
+        infoModalBackdrop.addEventListener("click", function (e) {
+          if (e.target === infoModalBackdrop) closeServiceGuide();
+        });
+      }
 
       updateFavCounter();
       renderFavoritesList();
