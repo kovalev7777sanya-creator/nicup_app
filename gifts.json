@@ -5,25 +5,25 @@
       "name": "Mask 1",
       "nftSlug": "Mask",
       "emoji": "🎭",
-      "price": 100,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "76475",
-          "price": 100,
+          "number": "68550",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "60727",
-          "price": 100,
+          "number": "63281",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "68221",
-          "price": 100,
+          "number": "80629",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -34,25 +34,25 @@
       "name": "Gift 2",
       "nftSlug": "Gift2",
       "emoji": "🎁",
-      "price": 15,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "87032",
-          "price": 15,
+          "number": "38521",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "22681",
-          "price": 15,
+          "number": "13871",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "17094",
-          "price": 15,
+          "number": "73497",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -63,25 +63,25 @@
       "name": "Gift 3",
       "nftSlug": "Gift3",
       "emoji": "🎁",
-      "price": 9.2,
+      "price": 9.97,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "30851",
-          "price": 9.2,
+          "number": "52797",
+          "price": 9.97,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "2514",
-          "price": 9.2,
+          "number": "81439",
+          "price": 9.97,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "64897",
-          "price": 9.2,
+          "number": "93525",
+          "price": 9.97,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -92,25 +92,25 @@
       "name": "Gift 4",
       "nftSlug": "Gift4",
       "emoji": "🎁",
-      "price": 25,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "73199",
-          "price": 25,
+          "number": "21757",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "24347",
-          "price": 25,
+          "number": "7784",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "89021",
-          "price": 25,
+          "number": "17201",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -126,19 +126,19 @@
       "badge": "",
       "items": [
         {
-          "number": "53457",
+          "number": "24668",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "7800",
+          "number": "83077",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "92677",
+          "number": "18362",
           "price": 15,
           "currency": "stars",
           "label": "★"
@@ -150,25 +150,25 @@
       "name": "Gift 6",
       "nftSlug": "Gift6",
       "emoji": "🎁",
-      "price": 8.25,
+      "price": 6.69,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "25118",
-          "price": 8.25,
+          "number": "92263",
+          "price": 6.69,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "65922",
-          "price": 8.25,
+          "number": "40136",
+          "price": 6.69,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "61546",
-          "price": 8.25,
+          "number": "82637",
+          "price": 6.69,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -179,25 +179,25 @@
       "name": "Gift 7",
       "nftSlug": "Gift7",
       "emoji": "🎁",
-      "price": 25,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "86675",
-          "price": 25,
+          "number": "74559",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "63847",
-          "price": 25,
+          "number": "43812",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "88310",
-          "price": 25,
+          "number": "91675",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -208,25 +208,25 @@
       "name": "Gift 8",
       "nftSlug": "Gift8",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "40534",
-          "price": 25,
+          "number": "57366",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "30292",
-          "price": 25,
+          "number": "31539",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "7083",
-          "price": 25,
+          "number": "82196",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -237,25 +237,25 @@
       "name": "Gift 9",
       "nftSlug": "Gift9",
       "emoji": "🎁",
-      "price": 6.52,
+      "price": 5.41,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "16094",
-          "price": 6.52,
+          "number": "96977",
+          "price": 5.41,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "88139",
-          "price": 6.52,
+          "number": "54886",
+          "price": 5.41,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "54220",
-          "price": 6.52,
+          "number": "5126",
+          "price": 5.41,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -266,25 +266,25 @@
       "name": "Gift 10",
       "nftSlug": "Gift10",
       "emoji": "🎁",
-      "price": 15,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "64860",
-          "price": 15,
+          "number": "99426",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "63240",
-          "price": 15,
+          "number": "77049",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "43740",
-          "price": 15,
+          "number": "67339",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -300,19 +300,19 @@
       "badge": "",
       "items": [
         {
-          "number": "70892",
+          "number": "57504",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "43067",
+          "number": "85864",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "51271",
+          "number": "32894",
           "price": 15,
           "currency": "stars",
           "label": "★"
@@ -324,25 +324,25 @@
       "name": "Gift 12",
       "nftSlug": "Gift12",
       "emoji": "🎁",
-      "price": 7.21,
+      "price": 2.29,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "10074",
-          "price": 7.21,
+          "number": "12383",
+          "price": 2.29,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "80203",
-          "price": 7.21,
+          "number": "29358",
+          "price": 2.29,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "22192",
-          "price": 7.21,
+          "number": "91508",
+          "price": 2.29,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -353,25 +353,25 @@
       "name": "Gift 13",
       "nftSlug": "Gift13",
       "emoji": "🎁",
-      "price": 25,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "3530",
-          "price": 25,
+          "number": "28037",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "53351",
-          "price": 25,
+          "number": "48228",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "6913",
-          "price": 25,
+          "number": "71100",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -382,25 +382,25 @@
       "name": "Gift 14",
       "nftSlug": "Gift14",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "72598",
-          "price": 25,
+          "number": "86967",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "42331",
-          "price": 25,
+          "number": "15933",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "50634",
-          "price": 25,
+          "number": "34599",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -411,25 +411,25 @@
       "name": "Gift 15",
       "nftSlug": "Gift15",
       "emoji": "🎁",
-      "price": 6.66,
+      "price": 6.04,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "10922",
-          "price": 6.66,
+          "number": "4233",
+          "price": 6.04,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "69016",
-          "price": 6.66,
+          "number": "75424",
+          "price": 6.04,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "98452",
-          "price": 6.66,
+          "number": "73695",
+          "price": 6.04,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -445,19 +445,19 @@
       "badge": "",
       "items": [
         {
-          "number": "79978",
+          "number": "98512",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "82547",
+          "number": "82503",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "6201",
+          "number": "94730",
           "price": 100,
           "currency": "stars",
           "label": "★"
@@ -469,25 +469,25 @@
       "name": "Gift 17",
       "nftSlug": "Gift17",
       "emoji": "🎁",
-      "price": 25,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "64006",
-          "price": 25,
+          "number": "60042",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "75732",
-          "price": 25,
+          "number": "46612",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "82405",
-          "price": 25,
+          "number": "90931",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -498,25 +498,25 @@
       "name": "Gift 18",
       "nftSlug": "Gift18",
       "emoji": "🎁",
-      "price": 7.68,
+      "price": 4.81,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "64855",
-          "price": 7.68,
+          "number": "42691",
+          "price": 4.81,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "60255",
-          "price": 7.68,
+          "number": "35944",
+          "price": 4.81,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "59660",
-          "price": 7.68,
+          "number": "65486",
+          "price": 4.81,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -527,25 +527,25 @@
       "name": "Gift 19",
       "nftSlug": "Gift19",
       "emoji": "🎁",
-      "price": 100,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "41082",
-          "price": 100,
+          "number": "95307",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "76379",
-          "price": 100,
+          "number": "80472",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "19088",
-          "price": 100,
+          "number": "54924",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -556,25 +556,25 @@
       "name": "Gift 20",
       "nftSlug": "Gift20",
       "emoji": "🎁",
-      "price": 15,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "88094",
-          "price": 15,
+          "number": "98654",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "9042",
-          "price": 15,
+          "number": "41333",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "90949",
-          "price": 15,
+          "number": "4895",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -585,25 +585,25 @@
       "name": "Gift 21",
       "nftSlug": "Gift21",
       "emoji": "🎁",
-      "price": 7.55,
+      "price": 4.09,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "69348",
-          "price": 7.55,
+          "number": "90683",
+          "price": 4.09,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "48225",
-          "price": 7.55,
+          "number": "20459",
+          "price": 4.09,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "46434",
-          "price": 7.55,
+          "number": "68585",
+          "price": 4.09,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -614,25 +614,25 @@
       "name": "Gift 22",
       "nftSlug": "Gift22",
       "emoji": "🎁",
-      "price": 50,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "20916",
-          "price": 50,
+          "number": "4057",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "24176",
-          "price": 50,
+          "number": "73145",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "16489",
-          "price": 50,
+          "number": "96689",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -648,19 +648,19 @@
       "badge": "",
       "items": [
         {
-          "number": "22551",
+          "number": "52873",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "43369",
+          "number": "59117",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "48414",
+          "number": "3709",
           "price": 100,
           "currency": "stars",
           "label": "★"
@@ -672,25 +672,25 @@
       "name": "Gift 24",
       "nftSlug": "Gift24",
       "emoji": "🎁",
-      "price": 4.45,
+      "price": 2.89,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "28673",
-          "price": 4.45,
+          "number": "51646",
+          "price": 2.89,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "84044",
-          "price": 4.45,
+          "number": "78580",
+          "price": 2.89,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "96833",
-          "price": 4.45,
+          "number": "1127",
+          "price": 2.89,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -701,25 +701,25 @@
       "name": "Gift 25",
       "nftSlug": "Gift25",
       "emoji": "🎁",
-      "price": 50,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "24432",
-          "price": 50,
+          "number": "71882",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "96207",
-          "price": 50,
+          "number": "49373",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "15657",
-          "price": 50,
+          "number": "90386",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -730,25 +730,25 @@
       "name": "Gift 26",
       "nftSlug": "Gift26",
       "emoji": "🎁",
-      "price": 50,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "37486",
-          "price": 50,
+          "number": "6260",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "47899",
-          "price": 50,
+          "number": "6245",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "91014",
-          "price": 50,
+          "number": "8769",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -759,25 +759,25 @@
       "name": "Gift 27",
       "nftSlug": "Gift27",
       "emoji": "🎁",
-      "price": 7.43,
+      "price": 6.11,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "89285",
-          "price": 7.43,
+          "number": "74976",
+          "price": 6.11,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "19365",
-          "price": 7.43,
+          "number": "29107",
+          "price": 6.11,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "10343",
-          "price": 7.43,
+          "number": "62867",
+          "price": 6.11,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -793,19 +793,19 @@
       "badge": "",
       "items": [
         {
-          "number": "18617",
+          "number": "15301",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "59874",
+          "number": "20334",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "83659",
+          "number": "6948",
           "price": 100,
           "currency": "stars",
           "label": "★"
@@ -817,25 +817,25 @@
       "name": "Gift 29",
       "nftSlug": "Gift29",
       "emoji": "🎁",
-      "price": 25,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "25632",
-          "price": 25,
+          "number": "76466",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "97261",
-          "price": 25,
+          "number": "13071",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "95579",
-          "price": 25,
+          "number": "44606",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -846,25 +846,25 @@
       "name": "Gift 30",
       "nftSlug": "Gift30",
       "emoji": "🎁",
-      "price": 3.13,
+      "price": 5.55,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "94617",
-          "price": 3.13,
+          "number": "71983",
+          "price": 5.55,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "54384",
-          "price": 3.13,
+          "number": "90785",
+          "price": 5.55,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "20286",
-          "price": 3.13,
+          "number": "60866",
+          "price": 5.55,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -875,25 +875,25 @@
       "name": "Gift 31",
       "nftSlug": "Gift31",
       "emoji": "🎁",
-      "price": 50,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "83216",
-          "price": 50,
+          "number": "70684",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "28471",
-          "price": 50,
+          "number": "22034",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "85125",
-          "price": 50,
+          "number": "85534",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -904,25 +904,25 @@
       "name": "Gift 32",
       "nftSlug": "Gift32",
       "emoji": "🎁",
-      "price": 100,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "79961",
-          "price": 100,
+          "number": "4843",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "68863",
-          "price": 100,
+          "number": "75420",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "11303",
-          "price": 100,
+          "number": "59049",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -933,25 +933,25 @@
       "name": "Gift 33",
       "nftSlug": "Gift33",
       "emoji": "🎁",
-      "price": 6.29,
+      "price": 3.38,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "18303",
-          "price": 6.29,
+          "number": "62312",
+          "price": 3.38,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "63077",
-          "price": 6.29,
+          "number": "78881",
+          "price": 3.38,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "13911",
-          "price": 6.29,
+          "number": "80667",
+          "price": 3.38,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -962,25 +962,25 @@
       "name": "Gift 34",
       "nftSlug": "Gift34",
       "emoji": "🎁",
-      "price": 25,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "33323",
-          "price": 25,
+          "number": "91536",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "28239",
-          "price": 25,
+          "number": "2857",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "58756",
-          "price": 25,
+          "number": "75663",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -996,19 +996,19 @@
       "badge": "",
       "items": [
         {
-          "number": "90194",
+          "number": "28627",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "2353",
+          "number": "63629",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "40938",
+          "number": "23857",
           "price": 25,
           "currency": "stars",
           "label": "★"
@@ -1020,25 +1020,25 @@
       "name": "Gift 36",
       "nftSlug": "Gift36",
       "emoji": "🎁",
-      "price": 1.55,
+      "price": 9.68,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "88003",
-          "price": 1.55,
+          "number": "14011",
+          "price": 9.68,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "27354",
-          "price": 1.55,
+          "number": "98291",
+          "price": 9.68,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "84633",
-          "price": 1.55,
+          "number": "21290",
+          "price": 9.68,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1049,25 +1049,25 @@
       "name": "Gift 37",
       "nftSlug": "Gift37",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "53146",
-          "price": 25,
+          "number": "78688",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "51880",
-          "price": 25,
+          "number": "64271",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "39773",
-          "price": 25,
+          "number": "57969",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -1078,25 +1078,25 @@
       "name": "Gift 38",
       "nftSlug": "Gift38",
       "emoji": "🎁",
-      "price": 100,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "77782",
-          "price": 100,
+          "number": "45171",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "33805",
-          "price": 100,
+          "number": "25943",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "66045",
-          "price": 100,
+          "number": "80921",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -1107,25 +1107,25 @@
       "name": "Gift 39",
       "nftSlug": "Gift39",
       "emoji": "🎁",
-      "price": 9.87,
+      "price": 5.06,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "44542",
-          "price": 9.87,
+          "number": "46762",
+          "price": 5.06,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "50347",
-          "price": 9.87,
+          "number": "91271",
+          "price": 5.06,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "40897",
-          "price": 9.87,
+          "number": "68355",
+          "price": 5.06,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1141,19 +1141,19 @@
       "badge": "",
       "items": [
         {
-          "number": "51787",
+          "number": "48901",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "63748",
+          "number": "35169",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "79563",
+          "number": "79779",
           "price": 100,
           "currency": "stars",
           "label": "★"
@@ -1165,25 +1165,25 @@
       "name": "Gift 41",
       "nftSlug": "Gift41",
       "emoji": "🎁",
-      "price": 15,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "68656",
-          "price": 15,
+          "number": "5619",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "49807",
-          "price": 15,
+          "number": "26300",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "51177",
-          "price": 15,
+          "number": "65512",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -1194,25 +1194,25 @@
       "name": "Gift 42",
       "nftSlug": "Gift42",
       "emoji": "🎁",
-      "price": 5.83,
+      "price": 8.09,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "86706",
-          "price": 5.83,
+          "number": "63715",
+          "price": 8.09,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "55939",
-          "price": 5.83,
+          "number": "4116",
+          "price": 8.09,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "42946",
-          "price": 5.83,
+          "number": "36095",
+          "price": 8.09,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1223,25 +1223,25 @@
       "name": "Gift 43",
       "nftSlug": "Gift43",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "94285",
-          "price": 25,
+          "number": "95220",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "32529",
-          "price": 25,
+          "number": "21966",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "62084",
-          "price": 25,
+          "number": "37873",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -1252,25 +1252,25 @@
       "name": "Gift 44",
       "nftSlug": "Gift44",
       "emoji": "🎁",
-      "price": 50,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "36025",
-          "price": 50,
+          "number": "22720",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "92123",
-          "price": 50,
+          "number": "13628",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "18978",
-          "price": 50,
+          "number": "41656",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -1281,25 +1281,25 @@
       "name": "Gift 45",
       "nftSlug": "Gift45",
       "emoji": "🎁",
-      "price": 7.54,
+      "price": 3.15,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "42545",
-          "price": 7.54,
+          "number": "89904",
+          "price": 3.15,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "95143",
-          "price": 7.54,
+          "number": "1744",
+          "price": 3.15,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "39154",
-          "price": 7.54,
+          "number": "59935",
+          "price": 3.15,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1310,25 +1310,25 @@
       "name": "Gift 46",
       "nftSlug": "Gift46",
       "emoji": "🎁",
-      "price": 15,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "38307",
-          "price": 15,
+          "number": "36548",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "35247",
-          "price": 15,
+          "number": "63060",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "91916",
-          "price": 15,
+          "number": "62438",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -1344,19 +1344,19 @@
       "badge": "",
       "items": [
         {
-          "number": "73211",
+          "number": "47111",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "15399",
+          "number": "38328",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "89233",
+          "number": "10480",
           "price": 15,
           "currency": "stars",
           "label": "★"
@@ -1368,25 +1368,25 @@
       "name": "Gift 48",
       "nftSlug": "Gift48",
       "emoji": "🎁",
-      "price": 2.7,
+      "price": 3.69,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "22053",
-          "price": 2.7,
+          "number": "43771",
+          "price": 3.69,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "93159",
-          "price": 2.7,
+          "number": "7644",
+          "price": 3.69,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "47323",
-          "price": 2.7,
+          "number": "2831",
+          "price": 3.69,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1402,19 +1402,19 @@
       "badge": "",
       "items": [
         {
-          "number": "20388",
+          "number": "14166",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "74324",
+          "number": "21888",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "73906",
+          "number": "59314",
           "price": 100,
           "currency": "stars",
           "label": "★"
@@ -1426,25 +1426,25 @@
       "name": "Gift 50",
       "nftSlug": "Gift50",
       "emoji": "🎁",
-      "price": 25,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "62833",
-          "price": 25,
+          "number": "5004",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "18030",
-          "price": 25,
+          "number": "36723",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "86286",
-          "price": 25,
+          "number": "87342",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -1455,25 +1455,25 @@
       "name": "Gift 51",
       "nftSlug": "Gift51",
       "emoji": "🎁",
-      "price": 9.68,
+      "price": 4.14,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "41734",
-          "price": 9.68,
+          "number": "58856",
+          "price": 4.14,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "68369",
-          "price": 9.68,
+          "number": "37397",
+          "price": 4.14,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "26687",
-          "price": 9.68,
+          "number": "5246",
+          "price": 4.14,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1484,25 +1484,25 @@
       "name": "Gift 52",
       "nftSlug": "Gift52",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "45927",
-          "price": 25,
+          "number": "20218",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "4272",
-          "price": 25,
+          "number": "40642",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "16717",
-          "price": 25,
+          "number": "94060",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -1513,25 +1513,25 @@
       "name": "Gift 53",
       "nftSlug": "Gift53",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "21605",
-          "price": 25,
+          "number": "92072",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "99282",
-          "price": 25,
+          "number": "93161",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "57154",
-          "price": 25,
+          "number": "67207",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -1542,25 +1542,25 @@
       "name": "Gift 54",
       "nftSlug": "Gift54",
       "emoji": "🎁",
-      "price": 1.65,
+      "price": 1.68,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "71230",
-          "price": 1.65,
+          "number": "29249",
+          "price": 1.68,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "71670",
-          "price": 1.65,
+          "number": "62275",
+          "price": 1.68,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "37890",
-          "price": 1.65,
+          "number": "93396",
+          "price": 1.68,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1576,19 +1576,19 @@
       "badge": "",
       "items": [
         {
-          "number": "89350",
+          "number": "49155",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "53287",
+          "number": "81126",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "43061",
+          "number": "56658",
           "price": 25,
           "currency": "stars",
           "label": "★"
@@ -1605,19 +1605,19 @@
       "badge": "",
       "items": [
         {
-          "number": "85434",
+          "number": "13461",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "39834",
+          "number": "35364",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "27061",
+          "number": "55294",
           "price": 50,
           "currency": "stars",
           "label": "★"
@@ -1629,25 +1629,25 @@
       "name": "Gift 57",
       "nftSlug": "Gift57",
       "emoji": "🎁",
-      "price": 2.26,
+      "price": 4.66,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "93232",
-          "price": 2.26,
+          "number": "30380",
+          "price": 4.66,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "14155",
-          "price": 2.26,
+          "number": "87583",
+          "price": 4.66,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "77884",
-          "price": 2.26,
+          "number": "83978",
+          "price": 4.66,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1663,19 +1663,19 @@
       "badge": "",
       "items": [
         {
-          "number": "21591",
+          "number": "87993",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "41816",
+          "number": "56515",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "31448",
+          "number": "41089",
           "price": 25,
           "currency": "stars",
           "label": "★"
@@ -1692,19 +1692,19 @@
       "badge": "",
       "items": [
         {
-          "number": "12556",
+          "number": "36364",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "49160",
+          "number": "30426",
           "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "28713",
+          "number": "11052",
           "price": 25,
           "currency": "stars",
           "label": "★"
@@ -1716,25 +1716,25 @@
       "name": "Gift 60",
       "nftSlug": "Gift60",
       "emoji": "🎁",
-      "price": 6.7,
+      "price": 5.16,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "78293",
-          "price": 6.7,
+          "number": "11890",
+          "price": 5.16,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "88835",
-          "price": 6.7,
+          "number": "45548",
+          "price": 5.16,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "66928",
-          "price": 6.7,
+          "number": "7547",
+          "price": 5.16,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1745,25 +1745,25 @@
       "name": "Gift 61",
       "nftSlug": "Gift61",
       "emoji": "🎁",
-      "price": 100,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "89412",
-          "price": 100,
+          "number": "66137",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "5239",
-          "price": 100,
+          "number": "26860",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "68792",
-          "price": 100,
+          "number": "68116",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -1774,25 +1774,25 @@
       "name": "Gift 62",
       "nftSlug": "Gift62",
       "emoji": "🎁",
-      "price": 100,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "83230",
-          "price": 100,
+          "number": "44698",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "31802",
-          "price": 100,
+          "number": "69629",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "93891",
-          "price": 100,
+          "number": "73747",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -1803,25 +1803,25 @@
       "name": "Gift 63",
       "nftSlug": "Gift63",
       "emoji": "🎁",
-      "price": 5.25,
+      "price": 4.18,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "79476",
-          "price": 5.25,
+          "number": "82247",
+          "price": 4.18,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "72969",
-          "price": 5.25,
+          "number": "54997",
+          "price": 4.18,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "69387",
-          "price": 5.25,
+          "number": "60720",
+          "price": 4.18,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1832,25 +1832,25 @@
       "name": "Gift 64",
       "nftSlug": "Gift64",
       "emoji": "🎁",
-      "price": 15,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "43583",
-          "price": 15,
+          "number": "50060",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "76764",
-          "price": 15,
+          "number": "56411",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "45903",
-          "price": 15,
+          "number": "96446",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -1861,25 +1861,25 @@
       "name": "Gift 65",
       "nftSlug": "Gift65",
       "emoji": "🎁",
-      "price": 50,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "80100",
-          "price": 50,
+          "number": "83513",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "8124",
-          "price": 50,
+          "number": "77130",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "4014",
-          "price": 50,
+          "number": "20311",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -1890,25 +1890,25 @@
       "name": "Gift 66",
       "nftSlug": "Gift66",
       "emoji": "🎁",
-      "price": 6.41,
+      "price": 9.13,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "46475",
-          "price": 6.41,
+          "number": "12882",
+          "price": 9.13,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "15019",
-          "price": 6.41,
+          "number": "6147",
+          "price": 9.13,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "98208",
-          "price": 6.41,
+          "number": "96139",
+          "price": 9.13,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -1924,19 +1924,19 @@
       "badge": "",
       "items": [
         {
-          "number": "11149",
+          "number": "28268",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "71987",
+          "number": "6043",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "82395",
+          "number": "17314",
           "price": 100,
           "currency": "stars",
           "label": "★"
@@ -1948,25 +1948,25 @@
       "name": "Gift 68",
       "nftSlug": "Gift68",
       "emoji": "🎁",
-      "price": 25,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "89061",
-          "price": 25,
+          "number": "6069",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "98338",
-          "price": 25,
+          "number": "63266",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "52055",
-          "price": 25,
+          "number": "98770",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -1977,25 +1977,25 @@
       "name": "Gift 69",
       "nftSlug": "Gift69",
       "emoji": "🎁",
-      "price": 8.47,
+      "price": 4.41,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "92180",
-          "price": 8.47,
+          "number": "84101",
+          "price": 4.41,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "16619",
-          "price": 8.47,
+          "number": "88073",
+          "price": 4.41,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "46829",
-          "price": 8.47,
+          "number": "60020",
+          "price": 4.41,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2006,25 +2006,25 @@
       "name": "Gift 70",
       "nftSlug": "Gift70",
       "emoji": "🎁",
-      "price": 100,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "86641",
-          "price": 100,
+          "number": "22199",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "53574",
-          "price": 100,
+          "number": "4181",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "58371",
-          "price": 100,
+          "number": "62272",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -2035,25 +2035,25 @@
       "name": "Gift 71",
       "nftSlug": "Gift71",
       "emoji": "🎁",
-      "price": 100,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "64744",
-          "price": 100,
+          "number": "19960",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "83826",
-          "price": 100,
+          "number": "77362",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "2290",
-          "price": 100,
+          "number": "34567",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -2064,25 +2064,25 @@
       "name": "Gift 72",
       "nftSlug": "Gift72",
       "emoji": "🎁",
-      "price": 8.93,
+      "price": 3.25,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "97074",
-          "price": 8.93,
+          "number": "18861",
+          "price": 3.25,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "82869",
-          "price": 8.93,
+          "number": "6164",
+          "price": 3.25,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "13300",
-          "price": 8.93,
+          "number": "15278",
+          "price": 3.25,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2093,25 +2093,25 @@
       "name": "Gift 73",
       "nftSlug": "Gift73",
       "emoji": "🎁",
-      "price": 100,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "56379",
-          "price": 100,
+          "number": "57019",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "67007",
-          "price": 100,
+          "number": "95585",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "98626",
-          "price": 100,
+          "number": "19510",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -2127,19 +2127,19 @@
       "badge": "",
       "items": [
         {
-          "number": "54037",
+          "number": "8698",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "46448",
+          "number": "64172",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "97092",
+          "number": "39658",
           "price": 50,
           "currency": "stars",
           "label": "★"
@@ -2151,25 +2151,25 @@
       "name": "Gift 75",
       "nftSlug": "Gift75",
       "emoji": "🎁",
-      "price": 1.84,
+      "price": 6.84,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "68147",
-          "price": 1.84,
+          "number": "85997",
+          "price": 6.84,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "72423",
-          "price": 1.84,
+          "number": "11033",
+          "price": 6.84,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "60243",
-          "price": 1.84,
+          "number": "8720",
+          "price": 6.84,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2180,25 +2180,25 @@
       "name": "Gift 76",
       "nftSlug": "Gift76",
       "emoji": "🎁",
-      "price": 15,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "43522",
-          "price": 15,
+          "number": "43233",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "68866",
-          "price": 15,
+          "number": "51582",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "48606",
-          "price": 15,
+          "number": "35658",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -2214,19 +2214,19 @@
       "badge": "",
       "items": [
         {
-          "number": "48906",
+          "number": "59280",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "14866",
+          "number": "89224",
           "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "21730",
+          "number": "13569",
           "price": 100,
           "currency": "stars",
           "label": "★"
@@ -2238,25 +2238,25 @@
       "name": "Gift 78",
       "nftSlug": "Gift78",
       "emoji": "🎁",
-      "price": 6.58,
+      "price": 4.52,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "65496",
-          "price": 6.58,
+          "number": "93707",
+          "price": 4.52,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "45008",
-          "price": 6.58,
+          "number": "89815",
+          "price": 4.52,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "83174",
-          "price": 6.58,
+          "number": "75171",
+          "price": 4.52,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2267,25 +2267,25 @@
       "name": "Gift 79",
       "nftSlug": "Gift79",
       "emoji": "🎁",
-      "price": 100,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "36629",
-          "price": 100,
+          "number": "12079",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "64046",
-          "price": 100,
+          "number": "12867",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "68670",
-          "price": 100,
+          "number": "90615",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -2296,25 +2296,25 @@
       "name": "Gift 80",
       "nftSlug": "Gift80",
       "emoji": "🎁",
-      "price": 50,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "59214",
-          "price": 50,
+          "number": "61732",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "83960",
-          "price": 50,
+          "number": "21109",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "3125",
-          "price": 50,
+          "number": "66352",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -2325,25 +2325,25 @@
       "name": "Gift 81",
       "nftSlug": "Gift81",
       "emoji": "🎁",
-      "price": 9.12,
+      "price": 2.79,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "41226",
-          "price": 9.12,
+          "number": "81496",
+          "price": 2.79,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "86268",
-          "price": 9.12,
+          "number": "86488",
+          "price": 2.79,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "54531",
-          "price": 9.12,
+          "number": "7254",
+          "price": 2.79,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2359,19 +2359,19 @@
       "badge": "",
       "items": [
         {
-          "number": "3173",
+          "number": "16040",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "56294",
+          "number": "40241",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "15833",
+          "number": "22189",
           "price": 50,
           "currency": "stars",
           "label": "★"
@@ -2383,25 +2383,25 @@
       "name": "Gift 83",
       "nftSlug": "Gift83",
       "emoji": "🎁",
-      "price": 25,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "74602",
-          "price": 25,
+          "number": "74164",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "56469",
-          "price": 25,
+          "number": "43082",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "96511",
-          "price": 25,
+          "number": "58359",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -2412,25 +2412,25 @@
       "name": "Gift 84",
       "nftSlug": "Gift84",
       "emoji": "🎁",
-      "price": 8.66,
+      "price": 2.79,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "50428",
-          "price": 8.66,
+          "number": "4137",
+          "price": 2.79,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "42234",
-          "price": 8.66,
+          "number": "27499",
+          "price": 2.79,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "14733",
-          "price": 8.66,
+          "number": "5403",
+          "price": 2.79,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2441,25 +2441,25 @@
       "name": "Gift 85",
       "nftSlug": "Gift85",
       "emoji": "🎁",
-      "price": 15,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "9577",
-          "price": 15,
+          "number": "93778",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "54624",
-          "price": 15,
+          "number": "97821",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "73301",
-          "price": 15,
+          "number": "19624",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -2470,25 +2470,25 @@
       "name": "Gift 86",
       "nftSlug": "Gift86",
       "emoji": "🎁",
-      "price": 50,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "61816",
-          "price": 50,
+          "number": "50882",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "51346",
-          "price": 50,
+          "number": "70923",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "59461",
-          "price": 50,
+          "number": "32634",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
@@ -2499,25 +2499,25 @@
       "name": "Gift 87",
       "nftSlug": "Gift87",
       "emoji": "🎁",
-      "price": 6.72,
+      "price": 6.14,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "96627",
-          "price": 6.72,
+          "number": "2600",
+          "price": 6.14,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "23762",
-          "price": 6.72,
+          "number": "86347",
+          "price": 6.14,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "19715",
-          "price": 6.72,
+          "number": "82099",
+          "price": 6.14,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2533,19 +2533,19 @@
       "badge": "",
       "items": [
         {
-          "number": "16250",
+          "number": "25333",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "71217",
+          "number": "21792",
           "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "66589",
+          "number": "81121",
           "price": 50,
           "currency": "stars",
           "label": "★"
@@ -2557,25 +2557,25 @@
       "name": "Gift 89",
       "nftSlug": "Gift89",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "99050",
-          "price": 25,
+          "number": "43391",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "49212",
-          "price": 25,
+          "number": "92875",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "6106",
-          "price": 25,
+          "number": "81386",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -2586,25 +2586,25 @@
       "name": "Gift 90",
       "nftSlug": "Gift90",
       "emoji": "🎁",
-      "price": 4.18,
+      "price": 2.4,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "37764",
-          "price": 4.18,
+          "number": "44353",
+          "price": 2.4,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "70599",
-          "price": 4.18,
+          "number": "12359",
+          "price": 2.4,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "40818",
-          "price": 4.18,
+          "number": "98912",
+          "price": 2.4,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2615,25 +2615,25 @@
       "name": "Gift 91",
       "nftSlug": "Gift91",
       "emoji": "🎁",
-      "price": 50,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "60740",
-          "price": 50,
+          "number": "88070",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "13664",
-          "price": 50,
+          "number": "76694",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "70651",
-          "price": 50,
+          "number": "21063",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -2644,25 +2644,25 @@
       "name": "Gift 92",
       "nftSlug": "Gift92",
       "emoji": "🎁",
-      "price": 15,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "64182",
-          "price": 15,
+          "number": "51371",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "3361",
-          "price": 15,
+          "number": "63233",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "27594",
-          "price": 15,
+          "number": "88607",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -2673,25 +2673,25 @@
       "name": "Gift 93",
       "nftSlug": "Gift93",
       "emoji": "🎁",
-      "price": 4.12,
+      "price": 4.74,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "30610",
-          "price": 4.12,
+          "number": "86705",
+          "price": 4.74,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "19048",
-          "price": 4.12,
+          "number": "29725",
+          "price": 4.74,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "9207",
-          "price": 4.12,
+          "number": "80087",
+          "price": 4.74,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2702,25 +2702,25 @@
       "name": "Gift 94",
       "nftSlug": "Gift94",
       "emoji": "🎁",
-      "price": 50,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "30311",
-          "price": 50,
+          "number": "16675",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "12345",
-          "price": 50,
+          "number": "78951",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "7869",
-          "price": 50,
+          "number": "65713",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -2731,25 +2731,25 @@
       "name": "Gift 95",
       "nftSlug": "Gift95",
       "emoji": "🎁",
-      "price": 25,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "29760",
-          "price": 25,
+          "number": "79215",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "2769",
-          "price": 25,
+          "number": "88082",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "36505",
-          "price": 25,
+          "number": "81180",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -2760,25 +2760,25 @@
       "name": "Gift 96",
       "nftSlug": "Gift96",
       "emoji": "🎁",
-      "price": 5.28,
+      "price": 6.54,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "32005",
-          "price": 5.28,
+          "number": "55748",
+          "price": 6.54,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "79415",
-          "price": 5.28,
+          "number": "55150",
+          "price": 6.54,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "87291",
-          "price": 5.28,
+          "number": "49657",
+          "price": 6.54,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2789,25 +2789,25 @@
       "name": "Gift 97",
       "nftSlug": "Gift97",
       "emoji": "🎁",
-      "price": 15,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "22282",
-          "price": 15,
+          "number": "34259",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "58008",
-          "price": 15,
+          "number": "67706",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "3558",
-          "price": 15,
+          "number": "13348",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -2818,25 +2818,25 @@
       "name": "Gift 98",
       "nftSlug": "Gift98",
       "emoji": "🎁",
-      "price": 50,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "37156",
-          "price": 50,
+          "number": "65812",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "13024",
-          "price": 50,
+          "number": "4755",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "20051",
-          "price": 50,
+          "number": "2624",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -2847,25 +2847,25 @@
       "name": "Gift 99",
       "nftSlug": "Gift99",
       "emoji": "🎁",
-      "price": 9.75,
+      "price": 6.53,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "88793",
-          "price": 9.75,
+          "number": "36451",
+          "price": 6.53,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "65907",
-          "price": 9.75,
+          "number": "76936",
+          "price": 6.53,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "55455",
-          "price": 9.75,
+          "number": "88736",
+          "price": 6.53,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2876,25 +2876,25 @@
       "name": "Gift 100",
       "nftSlug": "Gift100",
       "emoji": "🎁",
-      "price": 15,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "85085",
-          "price": 15,
+          "number": "82120",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "50607",
-          "price": 15,
+          "number": "42772",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "97461",
-          "price": 15,
+          "number": "94723",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -2910,19 +2910,19 @@
       "badge": "",
       "items": [
         {
-          "number": "29956",
+          "number": "57901",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "79963",
+          "number": "63929",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "69866",
+          "number": "4409",
           "price": 15,
           "currency": "stars",
           "label": "★"
@@ -2934,25 +2934,25 @@
       "name": "Gift 102",
       "nftSlug": "Gift102",
       "emoji": "🎁",
-      "price": 6.42,
+      "price": 8.9,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "16167",
-          "price": 6.42,
+          "number": "61759",
+          "price": 8.9,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "94331",
-          "price": 6.42,
+          "number": "52843",
+          "price": 8.9,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "8601",
-          "price": 6.42,
+          "number": "60069",
+          "price": 8.9,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -2963,25 +2963,25 @@
       "name": "Gift 103",
       "nftSlug": "Gift103",
       "emoji": "🎁",
-      "price": 15,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "49171",
-          "price": 15,
+          "number": "7288",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "62211",
-          "price": 15,
+          "number": "47272",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "29769",
-          "price": 15,
+          "number": "92985",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -2997,19 +2997,19 @@
       "badge": "",
       "items": [
         {
-          "number": "39878",
+          "number": "1972",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "24518",
+          "number": "80983",
           "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "36319",
+          "number": "4841",
           "price": 15,
           "currency": "stars",
           "label": "★"
@@ -3021,25 +3021,25 @@
       "name": "Gift 105",
       "nftSlug": "Gift105",
       "emoji": "🎁",
-      "price": 2.33,
+      "price": 6.39,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "65281",
-          "price": 2.33,
+          "number": "62369",
+          "price": 6.39,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "86556",
-          "price": 2.33,
+          "number": "87201",
+          "price": 6.39,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "10217",
-          "price": 2.33,
+          "number": "29074",
+          "price": 6.39,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -3050,25 +3050,25 @@
       "name": "Gift 106",
       "nftSlug": "Gift106",
       "emoji": "🎁",
-      "price": 15,
+      "price": 50,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "45717",
-          "price": 15,
+          "number": "90451",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "51414",
-          "price": 15,
+          "number": "83414",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "72600",
-          "price": 15,
+          "number": "64677",
+          "price": 50,
           "currency": "stars",
           "label": "★"
         }
@@ -3079,25 +3079,25 @@
       "name": "Gift 107",
       "nftSlug": "Gift107",
       "emoji": "🎁",
-      "price": 50,
+      "price": 25,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "18551",
-          "price": 50,
+          "number": "20540",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "80972",
-          "price": 50,
+          "number": "31383",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "36080",
-          "price": 50,
+          "number": "6747",
+          "price": 25,
           "currency": "stars",
           "label": "★"
         }
@@ -3108,25 +3108,25 @@
       "name": "Gift 108",
       "nftSlug": "Gift108",
       "emoji": "🎁",
-      "price": 5.23,
+      "price": 3.24,
       "currency": "ton",
       "badge": "маркет",
       "items": [
         {
-          "number": "4433",
-          "price": 5.23,
+          "number": "98707",
+          "price": 3.24,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "75593",
-          "price": 5.23,
+          "number": "13299",
+          "price": 3.24,
           "currency": "ton",
           "label": "Маркет"
         },
         {
-          "number": "33079",
-          "price": 5.23,
+          "number": "81574",
+          "price": 3.24,
           "currency": "ton",
           "label": "Маркет"
         }
@@ -3137,25 +3137,25 @@
       "name": "Gift 109",
       "nftSlug": "Gift109",
       "emoji": "🎁",
-      "price": 50,
+      "price": 15,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "39424",
-          "price": 50,
+          "number": "39698",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "3327",
-          "price": 50,
+          "number": "75477",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "47791",
-          "price": 50,
+          "number": "50299",
+          "price": 15,
           "currency": "stars",
           "label": "★"
         }
@@ -3166,25 +3166,25 @@
       "name": "Gift 110",
       "nftSlug": "Gift110",
       "emoji": "🎁",
-      "price": 25,
+      "price": 100,
       "currency": "stars",
       "badge": "",
       "items": [
         {
-          "number": "96812",
-          "price": 25,
+          "number": "36980",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "70409",
-          "price": 25,
+          "number": "25312",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         },
         {
-          "number": "67869",
-          "price": 25,
+          "number": "91284",
+          "price": 100,
           "currency": "stars",
           "label": "★"
         }
